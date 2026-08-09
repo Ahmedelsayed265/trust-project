@@ -173,7 +173,11 @@
     "createAccount": "Crear cuenta",
     "toastVerifyEmail": "Verifica tu correo para continuar.",
     "errorInvalidCredentials": "Correo o contraseña no válidos.",
-    "errorNoToken": "El inicio de sesión tuvo éxito, pero no se devolvió ningún token."
+    "errorNoToken": "El inicio de sesión tuvo éxito, pero no se devolvió ningún token.",
+    "twoFactorTitle": "Autenticación en dos pasos",
+    "twoFactorSubtitle": "Introduce el código de 6 dígitos de tu app de autenticación",
+    "twoFactorFor": "Iniciando sesión como {email}",
+    "errorEnterTwoFactorCode": "Introduce el código de autenticación de 6 dígitos."
   },
   "AuthRegister": {
     "title": "Crea tu cuenta",

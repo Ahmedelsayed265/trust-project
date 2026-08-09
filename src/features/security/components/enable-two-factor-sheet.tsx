@@ -1,10 +1,7 @@
 'use client';
 
-import { useEffect, useState, useTransition } from 'react';
 import { useTranslations } from 'next-intl';
 import { Check, Copy } from 'lucide-react';
-import QRCode from 'qrcode';
-import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import {
   InputOTP,
@@ -19,44 +16,9 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet';
-import { confirmTwoFactorAction } from '@/features/security/actions/two-factor';
+import { TwoFactorQrPreview } from '@/features/security/components/two-factor-qr-preview';
+import { useEnableTwoFactor } from '@/features/security/hooks/use-enable-two-factor';
 import type { TwoFactorEnableData } from '@/features/security/types';
-
-function QrPreview({ uri, alt }: { uri: string; alt: string }) {
-  const [dataUrl, setDataUrl] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-
-    void QRCode.toDataURL(uri, {
-      width: 200,
-      margin: 1,
-    }).then((url) => {
-      if (!cancelled) setDataUrl(url);
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [uri]);
-
-  if (!dataUrl) {
-    return (
-      <div className="border-border bg-muted/40 mx-auto size-48 animate-pulse rounded-xl border" />
-    );
-  }
-
-  return (
-    <div className="flex justify-center">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={dataUrl}
-        alt={alt}
-        className="border-border size-48 rounded-xl border bg-white p-2"
-      />
-    </div>
-  );
-}
 
 export function EnableTwoFactorSheet({
   open,
@@ -71,45 +33,15 @@ export function EnableTwoFactorSheet({
 }) {
   const t = useTranslations('Security');
   const tCommon = useTranslations('Common');
-  const [code, setCode] = useState('');
-  const [copied, setCopied] = useState(false);
-  const [pending, startTransition] = useTransition();
-
-  function handleOpenChange(next: boolean) {
-    if (!next) {
-      setCode('');
-      setCopied(false);
-    }
-    onOpenChange(next);
-  }
-
-  async function copyKey() {
-    if (!setup?.manual_entry_key) return;
-    try {
-      await navigator.clipboard.writeText(setup.manual_entry_key);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 1600);
-    } catch {
-      toast.error(t('toastCopyKeyFailed'));
-    }
-  }
-
-  function onConfirm() {
-    if (code.length !== 6) {
-      toast.error(t('toastEnterAuthenticatorCode'));
-      return;
-    }
-
-    startTransition(async () => {
-      const result = await confirmTwoFactorAction({ code });
-      if (!result.ok) {
-        toast.error(result.message);
-        return;
-      }
-      toast.success(t('toast2faEnabled'));
-      onConfirmed(result.data.recovery_codes);
-    });
-  }
+  const {
+    code,
+    setCode,
+    copied,
+    pending,
+    handleOpenChange,
+    copyKey,
+    onConfirm,
+  } = useEnableTwoFactor({ setup, onOpenChange, onConfirmed });
 
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
@@ -121,7 +53,7 @@ export function EnableTwoFactorSheet({
 
         <div className="space-y-5 overflow-y-auto px-4 py-2">
           {setup?.provisioning_uri ? (
-            <QrPreview
+            <TwoFactorQrPreview
               key={setup.provisioning_uri}
               uri={setup.provisioning_uri}
               alt={t('qrAlt')}

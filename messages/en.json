@@ -173,7 +173,11 @@
     "createAccount": "Create account",
     "toastVerifyEmail": "Verify your email to continue.",
     "errorInvalidCredentials": "Invalid email or password.",
-    "errorNoToken": "Login succeeded but no token was returned."
+    "errorNoToken": "Login succeeded but no token was returned.",
+    "twoFactorTitle": "Two-factor authentication",
+    "twoFactorSubtitle": "Enter the 6-digit code from your authenticator app",
+    "twoFactorFor": "Signing in as {email}",
+    "errorEnterTwoFactorCode": "Enter the 6-digit authenticator code."
   },
   "AuthRegister": {
     "title": "Create your account",

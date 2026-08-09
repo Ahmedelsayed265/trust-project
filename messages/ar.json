@@ -173,7 +173,11 @@
     "createAccount": "إنشاء حساب",
     "toastVerifyEmail": "تحقق من بريدك الإلكتروني للمتابعة.",
     "errorInvalidCredentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-    "errorNoToken": "نجح تسجيل الدخول لكن لم يُرجَع أي رمز."
+    "errorNoToken": "نجح تسجيل الدخول لكن لم يُرجَع أي رمز.",
+    "twoFactorTitle": "المصادقة الثنائية",
+    "twoFactorSubtitle": "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة",
+    "twoFactorFor": "تسجيل الدخول باسم {email}",
+    "errorEnterTwoFactorCode": "أدخل رمز المصادقة المكوّن من 6 أرقام."
   },
   "AuthRegister": {
     "title": "أنشئ حسابك",

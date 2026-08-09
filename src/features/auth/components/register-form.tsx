@@ -1,28 +1,20 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Link, useRouter } from '@/i18n/navigation';
-import { useTransition } from 'react';
-import { Controller, useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { toast } from 'sonner';
+import { Link } from '@/i18n/navigation';
+import { Controller } from 'react-hook-form';
 import { Checkbox } from '@/components/ui/checkbox';
 import { FormTextField } from '@/shared/components/form-text-field';
 import { FormPasswordField } from '@/shared/components/form-password-field';
 import { SubmitButton } from '@/shared/components/submit-button';
 import { OAuthButtons } from '@/features/auth/components/oauth-buttons';
-import { registerAction } from '@/features/auth/actions/register';
-import { startEmailVerificationAction } from '@/features/auth/actions/send-verification-code';
+import { useRegisterForm } from '@/features/auth/hooks/use-register-form';
 import {
   Field,
   FieldContent,
   FieldError,
   FieldSeparator,
 } from '@/components/ui/field';
-import {
-  registerSchema,
-  type RegisterFormValues,
-} from '@/features/auth/schemas/auth';
 
 const authInputClassName = 'h-12 rounded-[12px]! bg-card px-3';
 
@@ -30,53 +22,7 @@ export function RegisterForm() {
   const t = useTranslations('AuthRegister');
   const tCommon = useTranslations('Common');
   const tLogin = useTranslations('AuthLogin');
-  const router = useRouter();
-  const [pending, startTransition] = useTransition();
-
-  const form = useForm<RegisterFormValues>({
-    resolver: zodResolver(registerSchema),
-    defaultValues: {
-      first_name: '',
-      last_name: '',
-      email: '',
-      password: '',
-      password_confirmation: '',
-      terms: false,
-    },
-  });
-
-  function onSubmit(values: RegisterFormValues) {
-    startTransition(async () => {
-      const result = await registerAction(values);
-
-      if (!result.ok) {
-        if (result.errors) {
-          for (const [field, messages] of Object.entries(result.errors)) {
-            form.setError(field as keyof RegisterFormValues, {
-              type: 'server',
-              message: messages[0],
-            });
-          }
-        }
-        toast.error(result.message);
-        return;
-      }
-
-      const started = await startEmailVerificationAction({
-        email: result.data.email,
-        token: result.data.token,
-        remember: true,
-      });
-
-      if (!started.ok) {
-        toast.error(started.message);
-        return;
-      }
-
-      toast.success(t('toastCreated'));
-      router.push('/verify-email');
-    });
-  }
+  const { form, pending, onSubmit } = useRegisterForm();
 
   return (
     <>

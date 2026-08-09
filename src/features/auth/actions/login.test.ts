@@ -98,4 +98,51 @@ describe('loginAction', () => {
       status: 401,
     });
   });
+
+  it('returns a two-factor challenge on HTTP 409', async () => {
+    apiPost.mockRejectedValue(
+      new ApiError('Two-factor code required', 409, {
+        message: 'Two-factor code required',
+        code: 409,
+        data: {
+          two_factor_required: true,
+          email: 'demo@trustai.app',
+        },
+      }),
+    );
+
+    const result = await loginAction({
+      email: 'demo@trustai.app',
+      password: 'password',
+      remember: true,
+    });
+
+    expect(result).toEqual({
+      ok: false,
+      twoFactorRequired: true,
+      email: 'demo@trustai.app',
+      message: 'Two-factor code required',
+    });
+    expect(setAuthToken).not.toHaveBeenCalled();
+  });
+
+  it('sends two_factor_code when provided', async () => {
+    apiPost.mockResolvedValue({ data: verifiedUser });
+
+    const result = await loginAction({
+      email: 'demo@trustai.app',
+      password: 'password',
+      remember: false,
+      two_factor_code: '123456',
+    });
+
+    expect(result).toEqual({ ok: true, data: verifiedUser });
+    expect(apiPost).toHaveBeenCalledWith('/user/auth/login', {
+      email: 'demo@trustai.app',
+      password: 'password',
+      remember: false,
+      device_name: 'web',
+      two_factor_code: '123456',
+    });
+  });
 });
