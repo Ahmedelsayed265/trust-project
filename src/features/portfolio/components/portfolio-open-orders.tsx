@@ -32,7 +32,7 @@ export function PortfolioOpenOrders({
           className="text-primary inline-flex shrink-0 items-center gap-1 text-xs font-medium hover:underline"
         >
           {tCommon('viewAll')}
-          <ArrowRight className="size-3.5" />
+          <ArrowRight className="size-3.5 rtl:rotate-180" />
         </Link>
       </CardHeader>
 

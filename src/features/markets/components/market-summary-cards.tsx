@@ -123,7 +123,7 @@ export function MarketSummaryCards({ summary }: { summary: MarketsSummary }) {
           className="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors"
         >
           {t('askAi')}
-          <ArrowRight className="size-4" />
+          <ArrowRight className="size-4 rtl:rotate-180" />
         </Link>
       </div>
     </div>

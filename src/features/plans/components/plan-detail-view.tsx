@@ -26,7 +26,7 @@ export function PlanDetailView({ plan }: { plan: Plan }) {
           className="text-muted-foreground mb-2 -ml-2 h-8 gap-1.5 px-2"
           render={<Link href="/profile/plans" />}
         >
-          <ArrowLeft className="size-3.5" />
+          <ArrowLeft className="size-3.5 rtl:rotate-180" />
           {t('backToPlans')}
         </Button>
         <h1 className="text-foreground text-xl font-bold tracking-tight sm:text-2xl">
@@ -39,11 +39,11 @@ export function PlanDetailView({ plan }: { plan: Plan }) {
           <Link href="/profile" className="hover:text-foreground">
             {t('breadcrumbProfile')}
           </Link>
-          <ChevronRight className="size-3.5" />
+          <ChevronRight className="size-3.5 rtl:rotate-180" />
           <Link href="/profile/plans" className="hover:text-foreground">
             {t('title')}
           </Link>
-          <ChevronRight className="size-3.5" />
+          <ChevronRight className="size-3.5 rtl:rotate-180" />
           <span className="text-foreground font-medium">{plan.name}</span>
         </nav>
       </div>

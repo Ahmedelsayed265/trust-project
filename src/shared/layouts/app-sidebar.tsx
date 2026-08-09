@@ -1,7 +1,8 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname } from '@/i18n/navigation';
+import { isRtlLocale } from '@/i18n/routing';
 import { Logo } from '@/shared/components/logo';
 import { ThemeToggle } from '@/shared/components/theme-toggle';
 import { LogoutButton } from '@/features/auth/components/logout-button';
@@ -32,11 +33,13 @@ function NavLink({
   label,
   collapsed,
   onNavigate,
+  tooltipSide,
 }: {
   item: NavItem;
   label: string;
   collapsed?: boolean;
   onNavigate?: () => void;
+  tooltipSide: 'left' | 'right';
 }) {
   const pathname = usePathname();
   const active = isNavActive(pathname, item.href);
@@ -59,7 +62,7 @@ function NavLink({
         <TooltipTrigger render={<div className="w-full" />}>
           {button}
         </TooltipTrigger>
-        <TooltipContent side="right">{label}</TooltipContent>
+        <TooltipContent side={tooltipSide}>{label}</TooltipContent>
       </Tooltip>
     );
   }
@@ -92,7 +95,7 @@ function NavLink({
         <Icon className="size-4 shrink-0" />
         <span className="sr-only">{label}</span>
       </TooltipTrigger>
-      <TooltipContent side="right">{label}</TooltipContent>
+      <TooltipContent side={tooltipSide}>{label}</TooltipContent>
     </Tooltip>
   );
 }
@@ -106,6 +109,8 @@ function SidebarContent({
   showCollapseControl?: boolean;
 }) {
   const t = useTranslations('Nav');
+  const locale = useLocale();
+  const tooltipSide = isRtlLocale(locale) ? 'left' : 'right';
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
@@ -120,7 +125,7 @@ function SidebarContent({
         <Logo iconOnly={collapsed} />
       </div>
 
-      <nav className="flex min-h-0 flex-1 scrollbar-none flex-col overflow-x-hidden overflow-y-auto px-2.5 py-3">
+      <nav className="scrollbar-none flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-2.5 py-3">
         <div className="space-y-0.5">
           {primaryNav.map((item) => (
             <NavLink
@@ -129,6 +134,7 @@ function SidebarContent({
               label={t(item.labelKey)}
               collapsed={collapsed}
               onNavigate={onNavigate}
+              tooltipSide={tooltipSide}
             />
           ))}
         </div>
@@ -143,6 +149,7 @@ function SidebarContent({
               label={t(item.labelKey)}
               collapsed={collapsed}
               onNavigate={onNavigate}
+              tooltipSide={tooltipSide}
             />
           ))}
         </div>
@@ -157,6 +164,7 @@ function SidebarContent({
               label={t(item.labelKey)}
               collapsed={collapsed}
               onNavigate={onNavigate}
+              tooltipSide={tooltipSide}
             />
           ))}
         </div>
@@ -171,7 +179,9 @@ function SidebarContent({
 
 export function AppSidebar() {
   const t = useTranslations('Nav');
+  const locale = useLocale();
   const { collapsed, mobileOpen, setMobileOpen } = useSidebar();
+  const sheetSide = isRtlLocale(locale) ? 'right' : 'left';
 
   return (
     <>
@@ -186,7 +196,7 @@ export function AppSidebar() {
 
       <Sheet open={mobileOpen} onOpenChange={setMobileOpen}>
         <SheetContent
-          side="left"
+          side={sheetSide}
           className="border-sidebar-border bg-sidebar w-70 gap-0 p-0"
           showCloseButton={false}
         >

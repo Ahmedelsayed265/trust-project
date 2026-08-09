@@ -71,7 +71,7 @@ export function SettingsLink({ item }: { item: SettingsItem }) {
           </p>
         )}
       </div>
-      <ChevronRight className="text-muted-foreground size-4 shrink-0" />
+      <ChevronRight className="text-muted-foreground size-4 shrink-0 rtl:rotate-180" />
     </>
   );
 

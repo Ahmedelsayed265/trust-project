@@ -42,7 +42,7 @@ export function VerifyEmailForm({
         disabled={pending}
         className="text-muted-foreground hover:text-foreground mb-6 inline-flex items-center gap-1.5 text-sm font-medium disabled:opacity-60"
       >
-        <ArrowLeft className="size-4" />
+        <ArrowLeft className="size-4 rtl:rotate-180" />
         {tCommon('back')}
       </button>
 

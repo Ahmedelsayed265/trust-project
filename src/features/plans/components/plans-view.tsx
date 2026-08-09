@@ -31,7 +31,7 @@ export function PlansView({
           <Link href="/profile" className="hover:text-foreground">
             {t('breadcrumbProfile')}
           </Link>
-          <ChevronRight className="size-3.5" />
+          <ChevronRight className="size-3.5 rtl:rotate-180" />
           <span className="text-foreground font-medium">{t('title')}</span>
         </nav>
       </div>

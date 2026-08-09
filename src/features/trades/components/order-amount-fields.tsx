@@ -57,10 +57,10 @@ export function OrderAmountFields({
                   {...field}
                   id="amount"
                   inputMode="decimal"
-                  className="bg-background h-11 rounded-[12px]! pr-24 text-sm"
+                  className="bg-background h-11 rounded-[12px]! pe-24 text-sm"
                   placeholder="0.00"
                 />
-                <div className="absolute right-1.5">
+                <div className="absolute end-1.5">
                   <Controller
                     control={form.control}
                     name="currency"

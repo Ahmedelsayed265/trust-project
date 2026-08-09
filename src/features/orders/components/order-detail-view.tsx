@@ -57,7 +57,7 @@ export function OrderDetailView({ order }: { order: Order }) {
           className="text-muted-foreground mb-2 -ml-2 h-8 gap-1.5 px-2"
           render={<Link href="/orders" />}
         >
-          <ArrowLeft className="size-3.5" />
+          <ArrowLeft className="size-3.5 rtl:rotate-180" />
           {t('backToOrders')}
         </Button>
         <div className="flex flex-wrap items-center gap-2">
@@ -74,7 +74,7 @@ export function OrderDetailView({ order }: { order: Order }) {
           <Link href="/orders" className="hover:text-foreground">
             {t('title')}
           </Link>
-          <ChevronRight className="size-3.5" />
+          <ChevronRight className="size-3.5 rtl:rotate-180" />
           <span className="text-foreground font-medium">#{order.id}</span>
         </nav>
       </div>

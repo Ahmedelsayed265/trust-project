@@ -39,7 +39,7 @@ export function NewsPaginationBar({
           disabled={!pagination.prev_page_url}
           onClick={() => onPageChange(Math.max(1, pagination.current_page - 1))}
         >
-          <ChevronLeft className="size-4" />
+          <ChevronLeft className="size-4 rtl:rotate-180" />
           {tCommon('previous')}
         </Button>
         <Button
@@ -51,7 +51,7 @@ export function NewsPaginationBar({
           onClick={() => onPageChange(pagination.current_page + 1)}
         >
           {tCommon('next')}
-          <ChevronRight className="size-4" />
+          <ChevronRight className="size-4 rtl:rotate-180" />
         </Button>
       </div>
     </div>

@@ -30,7 +30,7 @@ export function MarketDetailView({
             className="rounded-xl"
             render={<Link href="/markets" />}
           >
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="size-4 rtl:rotate-180" />
             {tCommon('back')}
           </Button>
         }

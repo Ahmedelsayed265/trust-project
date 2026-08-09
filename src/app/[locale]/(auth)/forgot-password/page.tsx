@@ -12,7 +12,7 @@ export default function ForgotPasswordPage() {
           href="/login"
           className="text-primary inline-flex items-center gap-1.5 font-medium hover:underline"
         >
-          <ArrowLeft className="size-4" />
+          <ArrowLeft className="size-4 rtl:rotate-180" />
           Back to sign in
         </Link>
       </p>

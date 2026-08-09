@@ -62,7 +62,7 @@ export function FormPasswordField<T extends FieldValues>({
                 autoComplete={autoComplete}
                 aria-invalid={fieldState.invalid}
                 className={cn(
-                  'bg-card h-12 py-3 pr-10 text-sm',
+                  'bg-card h-12 py-3 pe-10 text-sm',
                   inputClassName,
                 )}
               />
@@ -72,7 +72,7 @@ export function FormPasswordField<T extends FieldValues>({
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => setVisible((v) => !v)}
-                className="text-muted-foreground absolute top-1/2 right-1.5 -translate-y-1/2"
+                className="text-muted-foreground absolute top-1/2 end-1.5 -translate-y-1/2"
                 aria-label={visible ? t('hidePassword') : t('showPassword')}
               >
                 {visible ? <EyeOff /> : <Eye />}
@@ -100,7 +100,7 @@ export function PasswordInput({
     <div className="relative">
       <Input
         type={visible ? 'text' : 'password'}
-        className={cn('bg-card h-12 rounded-md py-3 pr-10 text-sm', className)}
+        className={cn('bg-card h-12 rounded-md py-3 pe-10 text-sm', className)}
         {...props}
       />
       <Button
@@ -108,7 +108,7 @@ export function PasswordInput({
         variant="ghost"
         size="icon-sm"
         onClick={() => setVisible((v) => !v)}
-        className="text-muted-foreground absolute top-1/2 right-1.5 -translate-y-1/2"
+        className="text-muted-foreground absolute top-1/2 end-1.5 -translate-y-1/2"
         aria-label={visible ? t('hidePassword') : t('showPassword')}
       >
         {visible ? <EyeOff /> : <Eye />}

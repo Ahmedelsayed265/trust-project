@@ -30,7 +30,7 @@ export function ProfileHero() {
               </Avatar>
               <button
                 type="button"
-                className="bg-primary text-primary-foreground ring-card absolute right-0 bottom-0 flex size-8 items-center justify-center rounded-full ring-2"
+                className="bg-primary text-primary-foreground ring-card absolute end-0 bottom-0 flex size-8 items-center justify-center rounded-full ring-2"
                 aria-label={t('changePhoto')}
               >
                 <Camera className="size-3.5" />

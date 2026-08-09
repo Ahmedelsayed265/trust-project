@@ -28,7 +28,7 @@ export async function NewsDetailView({ article }: { article: NewsArticle }) {
             className="rounded-xl"
             render={<Link href="/news" />}
           >
-            <ArrowLeft className="size-4" />
+            <ArrowLeft className="size-4 rtl:rotate-180" />
             {tCommon('back')}
           </Button>
         }
