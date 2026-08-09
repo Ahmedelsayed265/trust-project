@@ -4,6 +4,8 @@ AI-assisted trading dashboard built with **Next.js 16**, **React 19**, **Tailwin
 
 Balances and orders are read from connected providers (e.g. Binance Spot / Alpaca). TrustAI does **not** hold an internal custodial wallet.
 
+**Business & trading cycle (AR):** [docs/trading-cycle-and-business.md](docs/trading-cycle-and-business.md)
+
 ---
 
 ## Getting started
