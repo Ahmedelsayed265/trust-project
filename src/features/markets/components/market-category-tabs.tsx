@@ -63,7 +63,7 @@ export function MarketCategoryTabs({
             {categoryLabel(category)}
             <span
               className={cn(
-                'ml-1.5 text-xs',
+                'ms-1.5 text-xs',
                 value === category.key
                   ? 'text-primary-foreground/80'
                   : 'text-muted-foreground',
@@ -78,13 +78,13 @@ export function MarketCategoryTabs({
       <div className="flex shrink-0 items-center gap-2">
         {searchOpen ? (
           <form onSubmit={onSearchSubmit} className="relative w-full sm:w-56">
-            <Search className="text-muted-foreground pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2" />
+            <Search className="text-muted-foreground pointer-events-none absolute start-2.5 top-1/2 size-4 -translate-y-1/2" />
             <Input
               autoFocus
               value={searchDraft}
               onChange={(event) => onSearchDraftChange(event.target.value)}
               placeholder={t('searchPlaceholder')}
-              className="bg-card h-9 rounded-xl pr-9 pl-8 text-sm"
+              className="bg-card h-9 rounded-xl ps-8 pe-9 text-sm"
               aria-label={t('searchAria')}
             />
             <button
@@ -94,7 +94,7 @@ export function MarketCategoryTabs({
                 onSearchOpenChange(false);
                 onSearchSubmit();
               }}
-              className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2 rounded-md p-0.5"
+              className="text-muted-foreground hover:text-foreground absolute end-2 top-1/2 -translate-y-1/2 rounded-md p-0.5"
               aria-label={t('closeSearch')}
             >
               <X className="size-4" />

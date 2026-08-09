@@ -18,7 +18,7 @@ export function HoldingsTableHead({
   const sortable = (
     key: HoldingsSortKey,
     label: string,
-    align: 'left' | 'right',
+    align: 'start' | 'end',
   ) => (
     <button
       type="button"
@@ -26,7 +26,7 @@ export function HoldingsTableHead({
       className={cn(
         'hover:text-foreground inline-flex items-center gap-1 transition-colors',
         sortKey === key && 'text-foreground',
-        align === 'right' && 'flex-row-reverse',
+        align === 'end' && 'flex-row-reverse',
       )}
     >
       {label}
@@ -37,27 +37,23 @@ export function HoldingsTableHead({
   return (
     <thead>
       <tr className="border-border text-muted-foreground border-b text-xs font-medium">
-        <th className="px-4 py-2.5 font-medium">
-          {sortable('asset', t('colAsset'), 'left')}
+        <th className="px-4 py-2.5 text-start font-medium">
+          {sortable('asset', t('colAsset'), 'start')}
         </th>
-        <th className="px-4 py-2.5 text-right font-medium">
-          {t('colQuantity')}
+        <th className="px-4 py-2.5 text-end font-medium">{t('colQuantity')}</th>
+        <th className="px-4 py-2.5 text-end font-medium">{t('colAvgEntry')}</th>
+        <th className="px-4 py-2.5 text-end font-medium">{t('colMark')}</th>
+        <th className="px-4 py-2.5 text-start font-medium">
+          {sortable('allocation', t('colAllocation'), 'start')}
         </th>
-        <th className="px-4 py-2.5 text-right font-medium">
-          {t('colAvgEntry')}
+        <th className="px-4 py-2.5 text-end font-medium">
+          {sortable('value', t('colValue'), 'end')}
         </th>
-        <th className="px-4 py-2.5 text-right font-medium">{t('colMark')}</th>
-        <th className="px-4 py-2.5 font-medium">
-          {sortable('allocation', t('colAllocation'), 'left')}
+        <th className="px-4 py-2.5 text-end font-medium">
+          {sortable('pnl', t('unrealizedPnl'), 'end')}
         </th>
-        <th className="px-4 py-2.5 text-right font-medium">
-          {sortable('value', t('colValue'), 'right')}
-        </th>
-        <th className="px-4 py-2.5 text-right font-medium">
-          {sortable('pnl', t('unrealizedPnl'), 'right')}
-        </th>
-        <th className="px-4 py-2.5 font-medium">{t('colTrend')}</th>
-        <th className="px-4 py-2.5 font-medium">
+        <th className="px-4 py-2.5 text-start font-medium">{t('colTrend')}</th>
+        <th className="px-4 py-2.5 text-end font-medium">
           <span className="sr-only">{tCommon('actions')}</span>
         </th>
       </tr>

@@ -28,7 +28,7 @@ export function PortfolioHoldings({
 
       <CardContent className="px-0">
         <div className="w-full max-w-full scrollbar-thin overflow-x-auto overscroll-x-contain">
-          <table className="w-full min-w-210 text-left">
+          <table className="w-full min-w-210 text-start">
             <HoldingsTableHead sortKey={sortKey} onSort={toggleSort} />
 
             <tbody>

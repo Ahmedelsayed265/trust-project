@@ -124,7 +124,7 @@ export function PortfolioValue({
                 {formatSignedMoney(day_pnl, currency)}
                 <span
                   className={cn(
-                    'ml-1.5 text-sm font-medium',
+                    'ms-1.5 text-sm font-medium',
                     is_positive ? 'text-success/80' : 'text-destructive/80',
                   )}
                 >

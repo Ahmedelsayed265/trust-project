@@ -150,15 +150,33 @@ export function MarketsTable({
 
       <div className="border-border bg-card w-full min-w-0 overflow-hidden rounded-lg border">
         <div className="w-full max-w-full scrollbar-thin overflow-x-auto overscroll-x-contain">
-          <table className="w-full min-w-[720px] text-left md:min-w-[860px]">
+          <table className="w-full min-w-[720px] table-fixed text-start md:min-w-[860px]">
+            <colgroup>
+              <col className="w-[30%]" />
+              <col className="w-[14%]" />
+              <col className="w-[16%]" />
+              <col className="w-[14%]" />
+              <col className="w-[16%]" />
+              <col className="w-[10%]" />
+            </colgroup>
             <thead>
               <tr className="border-border text-muted-foreground border-b text-xs font-medium">
-                <th className="px-4 py-3 font-medium">{t('colAsset')}</th>
-                <th className="px-4 py-3 font-medium">{t('colPrice')}</th>
-                <th className="px-4 py-3 font-medium">{t('colChange')}</th>
-                <th className="px-4 py-3 font-medium">{t('colMarketCap')}</th>
-                <th className="px-4 py-3 font-medium">{t('colChart')}</th>
-                <th className="px-4 py-3 font-medium">
+                <th className="px-4 py-3 text-start font-medium">
+                  {t('colAsset')}
+                </th>
+                <th className="px-4 py-3 text-start font-medium">
+                  {t('colPrice')}
+                </th>
+                <th className="px-4 py-3 text-start font-medium">
+                  {t('colChange')}
+                </th>
+                <th className="px-4 py-3 text-start font-medium">
+                  {t('colMarketCap')}
+                </th>
+                <th className="px-4 py-3 text-start font-medium">
+                  {t('colChart')}
+                </th>
+                <th className="px-4 py-3 text-end font-medium">
                   <span className="sr-only">{tCommon('actions')}</span>
                 </th>
               </tr>
@@ -211,7 +229,7 @@ export function MarketsTable({
                 onPageChange(Math.max(1, pagination.current_page - 1))
               }
             >
-              <ChevronLeft className="size-4" />
+              <ChevronLeft className="size-4 rtl:rotate-180" />
               {tCommon('previous')}
             </Button>
             <Button
@@ -223,7 +241,7 @@ export function MarketsTable({
               onClick={() => onPageChange(pagination.current_page + 1)}
             >
               {tCommon('next')}
-              <ChevronRight className="size-4" />
+              <ChevronRight className="size-4 rtl:rotate-180" />
             </Button>
           </div>
         ) : null}
@@ -268,7 +286,7 @@ function MarketRow({
       }}
       className="border-border/70 hover:bg-muted/40 cursor-pointer border-b transition-colors last:border-0"
     >
-      <td className="px-4 py-3.5">
+      <td className="px-4 py-3.5 text-start">
         <div className="flex items-center gap-3">
           <div
             className={cn(
@@ -280,7 +298,7 @@ function MarketRow({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="text-foreground text-sm font-semibold">
+              <span dir="ltr" className="text-foreground text-sm font-semibold">
                 {item.display_symbol || item.symbol}
               </span>
               <button
@@ -312,31 +330,37 @@ function MarketRow({
           </div>
         </div>
       </td>
-      <td className="text-foreground px-4 py-3.5 text-sm font-semibold">
-        {formatMoney(item.price)}
+      <td className="text-foreground px-4 py-3.5 text-start text-sm font-semibold">
+        <span dir="ltr" className="inline-block tabular-nums">
+          {formatMoney(item.price)}
+        </span>
       </td>
-      <td className="px-4 py-3.5">
+      <td className="px-4 py-3.5 text-start">
         <p
+          dir="ltr"
           className={cn(
-            'text-sm font-semibold',
+            'inline-block text-sm font-semibold tabular-nums',
             item.is_positive ? 'text-success' : 'text-destructive',
           )}
         >
           {formatPct(item.change_24h_pct)}
         </p>
         <p
+          dir="ltr"
           className={cn(
-            'text-xs',
+            'block text-xs tabular-nums',
             item.is_positive ? 'text-success/80' : 'text-destructive/80',
           )}
         >
           {formatMoney(Math.abs(item.change_24h))}
         </p>
       </td>
-      <td className="text-foreground px-4 py-3.5 text-sm">
-        {item.market_cap != null ? formatCompactMoney(item.market_cap) : '—'}
+      <td className="text-foreground px-4 py-3.5 text-start text-sm">
+        <span dir="ltr" className="inline-block tabular-nums">
+          {item.market_cap != null ? formatCompactMoney(item.market_cap) : '—'}
+        </span>
       </td>
-      <td className="px-4 py-3.5">
+      <td className="px-4 py-3.5 text-start">
         <Sparkline
           data={item.sparkline}
           positive={item.is_positive}
@@ -345,7 +369,7 @@ function MarketRow({
         />
       </td>
       <td
-        className="px-4 py-3.5"
+        className="px-4 py-3.5 text-end"
         onClick={(event) => event.stopPropagation()}
         onKeyDown={(event) => event.stopPropagation()}
       >

@@ -48,17 +48,17 @@ export function HoldingsRow({
         </div>
       </td>
 
-      <td className="text-foreground px-4 py-3 text-right text-sm">
+      <td className="text-foreground px-4 py-3 text-end text-sm">
         {formatQty(holding.qty)}
       </td>
 
-      <td className="text-muted-foreground px-4 py-3 text-right text-sm">
+      <td className="text-muted-foreground px-4 py-3 text-end text-sm">
         {holding.avgEntryPrice != null
           ? formatMoney(holding.avgEntryPrice, currency)
           : '—'}
       </td>
 
-      <td className="text-foreground px-4 py-3 text-right text-sm">
+      <td className="text-foreground px-4 py-3 text-end text-sm">
         {holding.markPrice != null
           ? formatMoney(holding.markPrice, currency)
           : '—'}
@@ -80,11 +80,11 @@ export function HoldingsRow({
         </div>
       </td>
 
-      <td className="text-foreground px-4 py-3 text-right text-sm font-semibold">
+      <td className="text-foreground px-4 py-3 text-end text-sm font-semibold">
         {formatMoney(holding.value, currency)}
       </td>
 
-      <td className="px-4 py-3 text-right">
+      <td className="px-4 py-3 text-end">
         {holding.kind === 'cash' ? (
           <span className="text-muted-foreground text-sm">—</span>
         ) : (

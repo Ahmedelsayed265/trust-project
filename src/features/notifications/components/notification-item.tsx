@@ -91,13 +91,13 @@ export function NotificationItem({
         </div>
         <p
           className={cn(
-            'text-muted-foreground mt-0.5 leading-relaxed',
+            'text-muted-foreground mt-0.5 text-start leading-relaxed',
             compact ? 'line-clamp-2 text-xs' : 'text-sm',
           )}
         >
           {notification.description}
         </p>
-        <p className="text-muted-foreground mt-1 text-[11px]">
+        <p className="text-muted-foreground mt-1 text-start text-[11px]">
           {notification.time}
         </p>
       </div>
@@ -109,7 +109,7 @@ export function NotificationItem({
     compact
       ? 'rounded-none px-4 py-3 hover:bg-muted/60'
       : 'rounded-lg border border-border bg-card p-4 hover:bg-muted/20',
-    !compact && onDelete && 'pr-12',
+    !compact && onDelete && 'pe-12',
     !notification.read &&
       (compact ? 'bg-primary/[0.04]' : 'border-primary/20 bg-primary/[0.03]'),
     pending && 'opacity-70',
@@ -136,7 +136,7 @@ export function NotificationItem({
         type="button"
         variant="ghost"
         size="icon-sm"
-        className="text-muted-foreground hover:text-destructive absolute top-3 right-3"
+        className="text-muted-foreground hover:text-destructive absolute inset-e-3 top-3"
         aria-label={t('deleteAria')}
         disabled={pending}
         onClick={() => onDelete(notification.id)}
