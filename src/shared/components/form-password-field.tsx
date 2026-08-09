@@ -72,7 +72,7 @@ export function FormPasswordField<T extends FieldValues>({
                 variant="ghost"
                 size="icon-sm"
                 onClick={() => setVisible((v) => !v)}
-                className="text-muted-foreground absolute top-1/2 end-1.5 -translate-y-1/2"
+                className="text-muted-foreground absolute end-1.5 top-1/2 -translate-y-1/2"
                 aria-label={visible ? t('hidePassword') : t('showPassword')}
               >
                 {visible ? <EyeOff /> : <Eye />}
@@ -108,7 +108,7 @@ export function PasswordInput({
         variant="ghost"
         size="icon-sm"
         onClick={() => setVisible((v) => !v)}
-        className="text-muted-foreground absolute top-1/2 end-1.5 -translate-y-1/2"
+        className="text-muted-foreground absolute end-1.5 top-1/2 -translate-y-1/2"
         aria-label={visible ? t('hidePassword') : t('showPassword')}
       >
         {visible ? <EyeOff /> : <Eye />}

@@ -125,7 +125,7 @@ function SidebarContent({
         <Logo iconOnly={collapsed} />
       </div>
 
-      <nav className="scrollbar-none flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto px-2.5 py-3">
+      <nav className="flex min-h-0 flex-1 scrollbar-none flex-col overflow-x-hidden overflow-y-auto px-2.5 py-3">
         <div className="space-y-0.5">
           {primaryNav.map((item) => (
             <NavLink

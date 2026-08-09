@@ -100,7 +100,7 @@ export function NotificationsDropdown() {
       >
         <Bell className="size-5" />
         {unreadCount > 0 && (
-          <span className="bg-destructive absolute -top-1 -end-1 flex size-4 items-center justify-center rounded-full text-[10px] leading-none font-bold text-white">
+          <span className="bg-destructive absolute -end-1 -top-1 flex size-4 items-center justify-center rounded-full text-[10px] leading-none font-bold text-white">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
