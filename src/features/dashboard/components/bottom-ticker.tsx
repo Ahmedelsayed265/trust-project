@@ -34,8 +34,11 @@ export function BottomTicker({ items }: { items: MarketTickerItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <div className="border-border bg-card shrink-0 overflow-hidden border-t py-4.5">
-      <div dir="ltr" className="animate-ticker flex w-max">
+    <div
+      dir="ltr"
+      className="border-border bg-card shrink-0 overflow-hidden border-t py-4.5"
+    >
+      <div className="animate-ticker flex w-max">
         <TickerItems items={items} />
         <TickerItems items={items} />
       </div>

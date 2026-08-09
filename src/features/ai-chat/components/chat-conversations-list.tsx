@@ -25,7 +25,7 @@ export function ChatConversationsList({
   const tCommon = useTranslations('Common');
 
   return (
-    <div className="border-border flex h-full min-h-0 flex-col border-r">
+    <div className="border-border flex h-full min-h-0 flex-col border-e">
       <div className="border-border flex h-13.5 items-center justify-between gap-2 border-b px-3 py-3">
         <p className="text-foreground text-sm font-semibold">
           {t('conversations')}

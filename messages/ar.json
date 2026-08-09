@@ -1132,7 +1132,7 @@
   },
   "Legal": {
     "lastUpdated": "آخر تحديث {date}",
-    "questionsEmail": "أسئلة؟ راسلنا على <email>{email}</email>.",
+    "questionsEmail": "أسئلة؟ راسلنا على <link>{email}</link>.",
     "Terms": {
       "metaTitle": "شروط الخدمة — TrustAI",
       "metaDescription": "شروط الخدمة لمنصة تداول TrustAI.",
@@ -1166,6 +1166,7 @@
     }
   },
   "LocaleSwitcher": {
+    "label": "اللغة",
     "en": "English",
     "ar": "العربية",
     "es": "Español"

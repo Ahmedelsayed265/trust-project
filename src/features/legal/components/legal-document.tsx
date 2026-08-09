@@ -58,7 +58,8 @@ export async function LegalDocument({
 
       <p className="border-border text-muted-foreground border-t pt-6 text-sm">
         {t.rich('questionsEmail', {
-          email: (chunks) => (
+          email: supportEmail,
+          link: (chunks) => (
             <a
               href={`mailto:${supportEmail}`}
               className="text-primary font-medium hover:underline"

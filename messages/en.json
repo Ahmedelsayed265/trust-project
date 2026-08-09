@@ -1124,7 +1124,7 @@
   },
   "Legal": {
     "lastUpdated": "Last updated {date}",
-    "questionsEmail": "Questions? Email <email>{email}</email>.",
+    "questionsEmail": "Questions? Email <link>{email}</link>.",
     "Terms": {
       "metaTitle": "Terms of Service — TrustAI",
       "metaDescription": "Terms of Service for the TrustAI trading platform.",
@@ -1158,6 +1158,7 @@
     }
   },
   "LocaleSwitcher": {
+    "label": "Language",
     "en": "English",
     "ar": "العربية",
     "es": "Español"

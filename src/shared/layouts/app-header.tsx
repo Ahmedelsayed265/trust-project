@@ -20,7 +20,7 @@ import { NotificationsDropdown } from '@/features/notifications';
 import { logoutAction } from '@/features/auth/actions/logout';
 import { useSidebar } from '@/shared/providers/sidebar-provider';
 import { useCurrentUser } from '@/shared/providers/user-provider';
-import { LocaleSwitcher } from '@/shared/components/locale-switcher';
+// import { LocaleSwitcher } from '@/shared/components/locale-switcher';
 
 export function AppHeader() {
   const t = useTranslations('Header');
@@ -45,7 +45,7 @@ export function AppHeader() {
 
       <div className="mx-auto flex w-full max-w-xl flex-1 items-center">
         <div className="relative w-full">
-          <Search className="text-muted-foreground pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2" />
+          <Search className="text-muted-foreground pointer-events-none absolute inset-s-3 top-1/2 size-4 -translate-y-1/2" />
           <Input
             type="search"
             placeholder={t('searchPlaceholder')}
@@ -55,7 +55,7 @@ export function AppHeader() {
       </div>
 
       <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-        <LocaleSwitcher className="bg-card hidden h-9 min-w-28 rounded-[12px]! sm:flex" />
+        {/* <LocaleSwitcher className="bg-card hidden h-9 min-w-28 rounded-[12px]! sm:flex" /> */}
 
         <Button
           type="button"

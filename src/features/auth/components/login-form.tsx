@@ -18,7 +18,7 @@ import {
   loginSchema,
   type LoginFormValues,
 } from '@/features/auth/schemas/auth';
-import { LocaleSwitcher } from '@/shared/components/locale-switcher';
+// import { LocaleSwitcher } from '@/shared/components/locale-switcher';
 
 export function LoginForm() {
   const t = useTranslations('AuthLogin');
@@ -76,9 +76,9 @@ export function LoginForm() {
 
   return (
     <>
-      <div className="mb-6 flex justify-end">
+      {/* <div className="mb-6 flex justify-end">
         <LocaleSwitcher className="bg-card h-9 min-w-32 rounded-[12px]!" />
-      </div>
+      </div> */}
 
       <div className="mb-8 space-y-2">
         <h2 className="text-foreground text-2xl font-bold tracking-tight">
