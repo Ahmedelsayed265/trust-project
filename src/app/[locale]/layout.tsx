@@ -2,23 +2,12 @@ import type { Metadata } from 'next';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getMessages, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
-import { Geist, Geist_Mono } from 'next/font/google';
-import localFont from 'next/font/local';
 import { AppProviders } from '@/shared/providers/app-providers';
 import { isRtlLocale, routing } from '@/i18n/routing';
 import { cn } from '@/lib/utils';
+import localFont from 'next/font/local';
 
-const geistSans = Geist({
-  variable: '--font-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
-
-const arabicSans = localFont({
+const appSans = localFont({
   src: '../../../public/ar_font.otf',
   variable: '--font-sans',
   display: 'swap',
@@ -47,20 +36,14 @@ export default async function LocaleLayout({ children, params }: Props) {
 
   setRequestLocale(locale);
   const messages = await getMessages();
-  const rtl = isRtlLocale(locale);
-  const dir = rtl ? 'rtl' : 'ltr';
-  const sansFont = rtl ? arabicSans : geistSans;
+  const dir = isRtlLocale(locale) ? 'rtl' : 'ltr';
 
   return (
     <html
       lang={locale}
       dir={dir}
       suppressHydrationWarning
-      className={cn(
-        sansFont.variable,
-        geistMono.variable,
-        'h-full antialiased',
-      )}
+      className={cn(appSans.variable, 'h-full antialiased')}
     >
       <body
         className="h-full overflow-hidden font-sans"
