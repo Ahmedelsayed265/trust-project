@@ -12,7 +12,11 @@ export function SignalsStatsCards({ stats }: { stats: SignalsStats }) {
       label: t('statAvgConfidence'),
       value: `${Math.round(stats.avg_confidence)}%`,
     },
-    { label: t('statWinRate'), value: `${stats.win_rate_30d}%` },
+    {
+      label: t('statWinRate'),
+      // With nothing closed there is no rate; 0% would read as all losses.
+      value: stats.closed_30d > 0 ? `${stats.win_rate_30d}%` : '—',
+    },
     { label: t('statStrong'), value: String(stats.strong_signals) },
   ];
 

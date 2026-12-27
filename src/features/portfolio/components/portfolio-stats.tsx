@@ -12,14 +12,18 @@ import { Card, CardContent } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import { formatMoney, formatPct, formatSignedMoney } from '@/shared/trading';
 import type { PortfolioData } from '@/features/portfolio/types';
+import { useLivePortfolio } from '@/shared/realtime';
 
 export function PortfolioStats({ portfolio }: { portfolio: PortfolioData }) {
   const t = useTranslations('Portfolio');
   const tCommon = useTranslations('Common');
-  const { currency, equity, buying_power, day_pnl, day_pnl_pct, open_pnl } =
-    portfolio;
+  // Equity and P&L follow the positions as they tick; buying power is cash.
+  const live = useLivePortfolio(portfolio) ?? portfolio;
+  const { currency, buying_power, equity, day_pnl, day_pnl_pct, open_pnl } =
+    live;
+  const positions = live.positions;
 
-  const invested = portfolio.positions.reduce(
+  const invested = positions.reduce(
     (sum, position) => sum + position.market_value,
     0,
   );

@@ -26,6 +26,7 @@ export async function NewsDetailView({ article }: { article: NewsArticle }) {
           <Button
             variant="outline"
             className="rounded-xl"
+            nativeButton={false}
             render={<Link href="/news" />}
           >
             <ArrowLeft className="size-4 rtl:rotate-180" />
@@ -94,6 +95,7 @@ export async function NewsDetailView({ article }: { article: NewsArticle }) {
             <Button
               variant="outline"
               className="rounded-xl"
+              nativeButton={false}
               render={
                 <a href={article.source_url} target="_blank" rel="noreferrer" />
               }

@@ -52,6 +52,7 @@ export function TradesView({ initialData }: { initialData: TradesPageData }) {
         <Button
           variant="outline"
           className="w-full rounded-xl sm:w-auto"
+          nativeButton={false}
           render={<Link href="/orders" />}
         >
           <History />

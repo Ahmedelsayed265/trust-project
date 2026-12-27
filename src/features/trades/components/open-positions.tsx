@@ -14,9 +14,10 @@ import { baseAsset } from '@/features/portfolio/lib/portfolio-data';
 import type { PortfolioPosition } from '@/features/portfolio/types';
 import { formatMoney, formatPct, formatSignedMoney } from '@/shared/trading';
 import { cn } from '@/lib/utils';
+import { useLivePositions } from '@/shared/realtime';
 
 export function OpenPositions({
-  positions,
+  positions: apiPositions,
   currency = 'USD',
   onSelectSymbol,
 }: {
@@ -26,6 +27,8 @@ export function OpenPositions({
 }) {
   const t = useTranslations('Trades');
   const tCommon = useTranslations('Common');
+  // Value and P&L follow the mark as it ticks.
+  const positions = useLivePositions(apiPositions);
 
   return (
     <Card>
@@ -67,7 +70,7 @@ export function OpenPositions({
                     <span className="capitalize"> · {position.side}</span>
                   </p>
                 </div>
-                <div className="text-right">
+                <div className="text-end">
                   <p className="text-foreground text-sm font-semibold">
                     {formatMoney(position.market_value, currency)}
                   </p>

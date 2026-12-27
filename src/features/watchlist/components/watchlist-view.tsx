@@ -58,6 +58,7 @@ export function WatchlistView({ initialData }: { initialData: WatchlistData }) {
           <Button
             variant="outline"
             className="rounded-xl"
+            nativeButton={false}
             render={<Link href="/markets" />}
           >
             {t('browseMarkets')}

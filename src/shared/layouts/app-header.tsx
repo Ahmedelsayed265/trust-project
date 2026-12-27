@@ -20,6 +20,7 @@ import { NotificationsDropdown } from '@/features/notifications';
 import { logoutAction } from '@/features/auth/actions/logout';
 import { useSidebar } from '@/shared/providers/sidebar-provider';
 import { useCurrentUser } from '@/shared/providers/user-provider';
+import { LiveStatus } from '@/shared/realtime';
 // import { LocaleSwitcher } from '@/shared/components/locale-switcher';
 
 export function AppHeader() {
@@ -56,6 +57,8 @@ export function AppHeader() {
 
       <div className="flex shrink-0 items-center gap-1 sm:gap-2">
         {/* <LocaleSwitcher className="bg-card hidden h-9 min-w-28 rounded-[12px]! sm:flex" /> */}
+
+        <LiveStatus className="hidden md:inline-flex" />
 
         <Button
           type="button"

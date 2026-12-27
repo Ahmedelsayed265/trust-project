@@ -23,33 +23,45 @@ export function ChatComposer({
         event.preventDefault();
         onSend(value);
       }}
-      className="border-border border-t p-3 sm:p-4"
+      className="shrink-0 px-3 pb-3 sm:px-4"
     >
-      <div className="border-border bg-background flex items-end gap-2 rounded-2xl border p-2">
-        <textarea
-          value={value}
-          onChange={(event) => onChange(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' && !event.shiftKey) {
-              event.preventDefault();
-              onSend(value);
-            }
-          }}
-          rows={1}
-          placeholder={t('placeholder')}
-          className="placeholder:text-muted-foreground max-h-32 min-h-11 flex-1 resize-none bg-transparent px-2 py-2.5 text-sm outline-none"
-        />
-        <Button
-          type="submit"
-          size="icon"
-          className="size-10 shrink-0 rounded-xl"
-          disabled={!value.trim() || pending}
-          aria-label={t('sendAria')}
-        >
-          <ArrowUp className="size-4" />
-        </Button>
+      <div className="mx-auto w-full max-w-3xl">
+        <div className="border-border bg-background focus-within:border-primary/40 flex items-end gap-2 rounded-3xl border p-2 shadow-sm transition-colors">
+          <textarea
+            // Empty, "auto" means left to right, whatever the placeholder says.
+            dir={value ? 'auto' : undefined}
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
+            onKeyDown={(event) => {
+              // Enter also confirms a word in an input method; that is not a send.
+              if (
+                event.key === 'Enter' &&
+                !event.shiftKey &&
+                !event.nativeEvent.isComposing
+              ) {
+                event.preventDefault();
+                onSend(value);
+              }
+            }}
+            rows={1}
+            placeholder={t('placeholder')}
+            // 16px on phones: iOS zooms the page into anything smaller.
+            className="placeholder:text-muted-foreground field-sizing-content max-h-40 min-h-10 flex-1 resize-none bg-transparent px-3 py-2 text-base outline-none sm:text-[15px]"
+          />
+          <Button
+            type="submit"
+            size="icon"
+            className="size-10 shrink-0 rounded-full"
+            disabled={!value.trim() || pending}
+            aria-label={t('sendAria')}
+          >
+            <ArrowUp className="size-5" />
+          </Button>
+        </div>
+        <p className="text-muted-foreground mt-2 text-center text-xs">
+          {t('disclaimer')}
+        </p>
       </div>
-      <p className="text-muted-foreground mt-2 text-xs">{t('disclaimer')}</p>
     </form>
   );
 }

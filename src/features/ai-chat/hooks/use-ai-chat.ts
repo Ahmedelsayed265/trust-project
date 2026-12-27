@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { useCallback, useEffect, useRef, useState, useTransition } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import { chatMessageSuggestions } from '@/features/ai-chat/types';
 import {
-  createChatConversationAction,
   deleteChatConversationAction,
   getChatConversationAction,
   sendChatMessageAction,
@@ -15,6 +14,18 @@ import type {
   ChatMessage,
   ChatSuggestionsData,
 } from '@/features/ai-chat/types';
+
+/**
+ * Keeps the open conversation in the address, so following a link out of a
+ * reply and coming back, or reloading, returns to it.
+ */
+function rememberInUrl(id: number | null) {
+  const url = new URL(window.location.href);
+  url.searchParams.delete('q');
+  if (id == null) url.searchParams.delete('c');
+  else url.searchParams.set('c', String(id));
+  window.history.replaceState(null, '', url);
+}
 
 export function useAiChat({
   initialList,
@@ -31,20 +42,40 @@ export function useAiChat({
     : initialSuggestions.suggestions;
 
   const [conversations, setConversations] = useState(initialList.items);
-  const [suggestions, setSuggestions] = useState(defaultSuggestions);
   const [greeting] = useState(
     initialSuggestions.greeting || t('defaultGreeting'),
   );
   const [activeId, setActiveId] = useState<number | null>(null);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [outgoing, setOutgoing] = useState<ChatMessage | null>(null);
   const [input, setInput] = useState(initialQuery);
   const [pending, startTransition] = useTransition();
-  const bottomRef = useRef<HTMLDivElement>(null);
-  const showEmpty = activeId == null && messages.length === 0;
+  const [streamingId, setStreamingId] = useState<number | null>(null);
+  const finishStreaming = useCallback(() => setStreamingId(null), []);
+  // Changes when another conversation is opened, not when a new one gets its
+  // id: remounting the list then would restart the reply being typed.
+  const [listKey, setListKey] = useState(0);
+
+  const linkedId = Number(useSearchParams().get('c')) || null;
+  const [restoring, setRestoring] = useState(linkedId != null);
+  // Only an address opened with a conversation restores one. The id this page
+  // writes there itself is of a conversation already on screen.
+  const restoredRef = useRef(linkedId == null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages, pending]);
+    if (linkedId == null || restoredRef.current) return;
+    restoredRef.current = true;
+    void getChatConversationAction(linkedId).then((result) => {
+      if (result.ok) {
+        setActiveId(result.data.id);
+        setMessages(result.data.messages);
+      } else {
+        // Deleted, or someone else's link.
+        rememberInUrl(null);
+      }
+      setRestoring(false);
+    });
+  }, [linkedId]);
 
   function selectConversation(id: number) {
     startTransition(async () => {
@@ -56,44 +87,17 @@ export function useAiChat({
 
       setActiveId(result.data.id);
       setMessages(result.data.messages);
-      const lastAssistant = [...result.data.messages]
-        .reverse()
-        .find((message) => message.role === 'assistant');
-      const nextSuggestions = chatMessageSuggestions(
-        lastAssistant?.meta ?? null,
-      );
-      if (nextSuggestions?.length) setSuggestions(nextSuggestions);
-    });
-  }
-
-  function createConversation() {
-    startTransition(async () => {
-      const result = await createChatConversationAction();
-      if (!result.ok) {
-        toast.error(result.message);
-        return;
-      }
-
-      const { messages: nextMessages, ...summary } = result.data;
-      setConversations((prev) => [
-        summary,
-        ...prev.filter((item) => item.id !== summary.id),
-      ]);
-      setActiveId(summary.id);
-      setMessages(nextMessages);
-      const nextSuggestions = chatMessageSuggestions(
-        nextMessages[0]?.meta ?? null,
-      );
-      setSuggestions(
-        nextSuggestions?.length ? nextSuggestions : defaultSuggestions,
-      );
+      setStreamingId(null);
+      setListKey((key) => key + 1);
+      rememberInUrl(result.data.id);
     });
   }
 
   function resetToEmpty() {
     setActiveId(null);
     setMessages([]);
-    setSuggestions(defaultSuggestions);
+    setStreamingId(null);
+    rememberInUrl(null);
   }
 
   function deleteConversation(id: number) {
@@ -112,10 +116,20 @@ export function useAiChat({
 
   function sendMessage(content: string) {
     const trimmed = content.trim();
-    if (!trimmed || pending) return;
+    if (!trimmed || pending || restoring) return;
 
     const conversationId = activeId;
     setInput('');
+    setStreamingId(null);
+    // Shown at once: the hosted assistant can take the better part of a
+    // minute, and a message that vanishes for that long looks lost.
+    setOutgoing({
+      id: -1,
+      role: 'user',
+      content: trimmed,
+      meta: null,
+      created_at: new Date().toISOString(),
+    });
     startTransition(async () => {
       const result = await sendChatMessageAction({
         message: trimmed,
@@ -124,12 +138,16 @@ export function useAiChat({
 
       if (!result.ok) {
         toast.error(result.message);
-        setInput(trimmed);
+        setOutgoing(null);
+        setInput((current) => current || trimmed);
         return;
       }
 
       const { conversation_id, user_message, reply } = result.data;
+      setOutgoing(null);
       setActiveId(conversation_id);
+      setStreamingId(reply.id);
+      rememberInUrl(conversation_id);
       setMessages((prev) => {
         if (conversationId == null && prev.length === 0) {
           return [user_message, reply];
@@ -151,36 +169,25 @@ export function useAiChat({
         };
         return [summary, ...prev.filter((item) => item.id !== conversation_id)];
       });
-
-      const nextSuggestions = chatMessageSuggestions(reply.meta);
-      if (nextSuggestions?.length) setSuggestions(nextSuggestions);
     });
   }
 
-  const displayMessages =
-    showEmpty && greeting
-      ? [
-          {
-            id: 0,
-            role: 'assistant' as const,
-            content: greeting,
-            meta: { suggestions },
-            created_at: new Date().toISOString(),
-          },
-        ]
-      : messages;
-
   return {
     conversations,
-    suggestions,
+    suggestions: defaultSuggestions,
+    greeting,
     activeId,
-    displayMessages,
+    listKey,
+    isEmpty: messages.length === 0 && !outgoing && !restoring,
+    displayMessages: outgoing ? [...messages, outgoing] : messages,
+    streamingId,
+    finishStreaming,
     input,
     setInput,
     pending,
-    bottomRef,
+    thinking: outgoing != null || restoring,
     selectConversation,
-    createConversation,
+    newConversation: resetToEmpty,
     deleteConversation,
     sendMessage,
   };

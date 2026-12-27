@@ -14,7 +14,7 @@ import { Sparkline } from '@/shared/components/sparkline';
 import type { OrderFormValues } from '@/features/trades/schemas/order';
 import type { MarketSymbol } from '@/features/markets/types';
 import { formatMoney } from '@/shared/trading';
-import { cn } from '@/lib/utils';
+import { LiveChangePct, LivePrice } from '@/shared/realtime';
 
 type OrderEntryHeaderProps = {
   markets: MarketSymbol[];
@@ -89,22 +89,27 @@ export function OrderEntryHeader({
             </p>
           </div>
         </div>
-        <div className="text-right">
+        <div className="text-end">
           <p className="text-foreground text-sm font-semibold">
-            {displayPrice != null
-              ? formatMoney(displayPrice, displayCurrency)
-              : '—'}
+            {displayPrice == null ? (
+              '—'
+            ) : market ? (
+              <LivePrice
+                symbol={market.symbol}
+                price={displayPrice}
+                currency={displayCurrency}
+              />
+            ) : (
+              formatMoney(displayPrice, displayCurrency)
+            )}
           </p>
           {market ? (
-            <p
-              className={cn(
-                'text-xs font-semibold',
-                market.is_positive ? 'text-success' : 'text-destructive',
-              )}
-            >
-              {market.change_24h_pct >= 0 ? '+' : ''}
-              {market.change_24h_pct.toFixed(2)}%
-            </p>
+            <LiveChangePct
+              symbol={market.symbol}
+              price={market.price}
+              changePct={market.change_24h_pct}
+              className="text-xs font-semibold"
+            />
           ) : null}
         </div>
       </div>

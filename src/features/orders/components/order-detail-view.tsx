@@ -55,6 +55,7 @@ export function OrderDetailView({ order }: { order: Order }) {
           variant="ghost"
           size="sm"
           className="text-muted-foreground mb-2 -ml-2 h-8 gap-1.5 px-2"
+          nativeButton={false}
           render={<Link href="/orders" />}
         >
           <ArrowLeft className="size-3.5 rtl:rotate-180" />

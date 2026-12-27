@@ -11,8 +11,10 @@ export function ChangeIndicator({
 }) {
   return (
     <span
+      // Signed values: in an RTL paragraph "+0.28%" would render "0.28%+".
+      dir="ltr"
       className={cn(
-        'font-semibold',
+        'inline-block font-semibold',
         positive === false ? 'text-destructive' : 'text-success',
         className,
       )}

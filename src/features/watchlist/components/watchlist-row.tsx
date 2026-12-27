@@ -7,7 +7,8 @@ import { Sparkline } from '@/shared/components/sparkline';
 import { watchlistIconBg } from '@/features/watchlist/lib/watchlist-display';
 import type { WatchlistItem } from '@/features/watchlist/types';
 import { cn } from '@/lib/utils';
-import { formatMoney, formatPct } from '@/shared/trading';
+import { formatPct, formatPrice } from '@/shared/trading';
+import { LiveValue, useLiveQuote } from '@/shared/realtime';
 
 type WatchlistRowProps = {
   item: WatchlistItem;
@@ -15,8 +16,13 @@ type WatchlistRowProps = {
   removing?: boolean;
 };
 
-export function WatchlistRow({ item, onRemove, removing }: WatchlistRowProps) {
+export function WatchlistRow({
+  item: base,
+  onRemove,
+  removing,
+}: WatchlistRowProps) {
   const t = useTranslations('Watchlist');
+  const item = useLiveQuote(base);
   const symbol = item.display_symbol || item.symbol;
 
   return (
@@ -43,12 +49,18 @@ export function WatchlistRow({ item, onRemove, removing }: WatchlistRowProps) {
         />
       ) : null}
 
-      <div className="min-w-[88px] text-right">
+      <div className="min-w-[88px] text-end">
         <p className="text-foreground text-sm font-semibold">
-          {formatMoney(item.price)}
+          <LiveValue
+            tick={item.tick}
+            direction={item.direction}
+            className="tabular-nums"
+          >
+            {formatPrice(item.price)}
+          </LiveValue>
         </p>
         <ChangeIndicator
-          value={formatPct(item.change_24h_pct)}
+          value={formatPct(item.change_24h_pct ?? 0)}
           positive={item.is_positive}
           className="text-xs"
         />

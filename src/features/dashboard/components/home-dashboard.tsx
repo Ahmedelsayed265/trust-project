@@ -14,7 +14,7 @@ type HomeDashboardProps = {
 export async function HomeDashboard({ data }: HomeDashboardProps) {
   return (
     <div className="flex flex-col gap-4 lg:gap-5">
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(240px,280px)] lg:gap-5">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(240px,280px)] lg:gap-5">
         <PortfolioValue
           portfolio={data.portfolio}
           plan={data.user.plan}
@@ -23,12 +23,12 @@ export async function HomeDashboard({ data }: HomeDashboardProps) {
         <QuickActions />
       </div>
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-5">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-5">
         <MarketHighlights items={data.market_highlights} />
         <AISignal signal={data.top_signal} />
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:gap-5 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5 xl:grid-cols-3">
         <PortfolioDistribution
           allocation={data.allocation}
           equity={data.portfolio.equity}

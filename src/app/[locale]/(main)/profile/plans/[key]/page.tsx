@@ -23,6 +23,7 @@ export default async function PlanDetailPage({
         <Button
           variant="outline"
           className="mt-4 rounded-xl"
+          nativeButton={false}
           render={<Link href="/profile/plans" />}
         >
           {tPlans('backToPlans')}

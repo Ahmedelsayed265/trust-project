@@ -36,7 +36,8 @@ import type {
 import { toggleWatchlistAction } from '@/features/watchlist/actions/watchlist';
 import { cn } from '@/lib/utils';
 import { Sparkline } from '@/shared/components/sparkline';
-import { formatMoney, formatPct } from '@/shared/trading';
+import { formatPct, formatPrice, formatPriceChange } from '@/shared/trading';
+import { LiveValue, useLiveQuote } from '@/shared/realtime';
 
 type MarketsTableProps = {
   items: MarketSymbol[];
@@ -251,7 +252,7 @@ export function MarketsTable({
 }
 
 function MarketRow({
-  item,
+  item: base,
   starred,
   copied,
   onToggleStar,
@@ -267,6 +268,9 @@ function MarketRow({
   const tCommon = useTranslations('Common');
   const assetClassLabel = useAssetClassLabel();
   const router = useRouter();
+  // Each row subscribes to its own symbol: a tick re-renders one row, not
+  // the table.
+  const item = useLiveQuote(base);
   const href = `/markets/${encodeURIComponent(item.symbol)}`;
 
   function openDetail() {
@@ -331,9 +335,13 @@ function MarketRow({
         </div>
       </td>
       <td className="text-foreground px-4 py-3.5 text-start text-sm font-semibold">
-        <span dir="ltr" className="inline-block tabular-nums">
-          {formatMoney(item.price)}
-        </span>
+        <LiveValue
+          tick={item.tick}
+          direction={item.direction}
+          className="inline-block px-0.5 tabular-nums"
+        >
+          <span dir="ltr">{formatPrice(item.price)}</span>
+        </LiveValue>
       </td>
       <td className="px-4 py-3.5 text-start">
         <p
@@ -343,7 +351,7 @@ function MarketRow({
             item.is_positive ? 'text-success' : 'text-destructive',
           )}
         >
-          {formatPct(item.change_24h_pct)}
+          {formatPct(item.change_24h_pct ?? 0)}
         </p>
         <p
           dir="ltr"
@@ -352,7 +360,7 @@ function MarketRow({
             item.is_positive ? 'text-success/80' : 'text-destructive/80',
           )}
         >
-          {formatMoney(Math.abs(item.change_24h))}
+          {formatPriceChange(Math.abs(item.change_24h ?? 0))}
         </p>
       </td>
       <td className="text-foreground px-4 py-3.5 text-start text-sm">

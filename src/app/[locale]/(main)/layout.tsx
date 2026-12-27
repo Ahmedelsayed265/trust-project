@@ -7,6 +7,7 @@ import { getMarketsTickerAction } from '@/features/markets/actions/get-markets';
 import { AppSettingsProvider } from '@/shared/providers/app-settings-provider';
 import { UserProvider } from '@/shared/providers/user-provider';
 import { SidebarProvider } from '@/shared/providers/sidebar-provider';
+import { RealtimeProvider } from '@/shared/realtime';
 import { AppSidebar } from '@/shared/layouts/app-sidebar';
 import { AppHeader } from '@/shared/layouts/app-header';
 import { MobileBottomNav } from '@/shared/layouts/mobile-bottom-nav';
@@ -30,30 +31,32 @@ export default async function MainLayout({
 
   return (
     <UserProvider user={user}>
-      <AppSettingsProvider settings={settings}>
-        <SidebarProvider>
-          <div className="bg-background flex h-svh max-h-svh w-full max-w-full overflow-hidden">
-            <AppSidebar />
+      <RealtimeProvider>
+        <AppSettingsProvider settings={settings}>
+          <SidebarProvider>
+            <div className="bg-background flex h-svh max-h-svh w-full max-w-full overflow-hidden">
+              <AppSidebar />
 
-            <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
-              <AppHeader />
-              <MaintenanceBanner />
+              <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+                <AppHeader />
+                <MaintenanceBanner />
 
-              <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain p-5">
-                <div className="mx-auto flex w-full flex-1 flex-col">
-                  {children}
-                </div>
-              </main>
+                <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-x-hidden overflow-y-auto overscroll-contain p-5">
+                  <div className="mx-auto flex w-full flex-1 flex-col">
+                    {children}
+                  </div>
+                </main>
 
-              <HomeBottomTicker
-                items={tickerResult.ok ? tickerResult.data : []}
-              />
+                <HomeBottomTicker
+                  items={tickerResult.ok ? tickerResult.data : []}
+                />
 
-              <MobileBottomNav />
+                <MobileBottomNav />
+              </div>
             </div>
-          </div>
-        </SidebarProvider>
-      </AppSettingsProvider>
+          </SidebarProvider>
+        </AppSettingsProvider>
+      </RealtimeProvider>
     </UserProvider>
   );
 }

@@ -3,7 +3,7 @@ import { Link } from '@/i18n/navigation';
 import { Star } from 'lucide-react';
 import type { WatchlistItem } from '@/features/watchlist/types';
 import { Sparkline } from '@/shared/components/sparkline';
-import { formatMoney, formatPct } from '@/shared/trading';
+import { LiveChangePct, LivePrice } from '@/shared/realtime';
 import { cn } from '@/lib/utils';
 
 type WatchlistProps = {
@@ -69,18 +69,16 @@ export async function Watchlist({ items }: WatchlistProps) {
                 </div>
               ) : null}
 
-              <div className="min-w-[76px] text-right">
+              <div className="min-w-[76px] text-end">
                 <p className="text-foreground text-sm font-semibold">
-                  {formatMoney(item.price)}
+                  <LivePrice symbol={item.symbol} price={item.price} />
                 </p>
-                <p
-                  className={
-                    item.is_positive
-                      ? 'text-success text-xs font-semibold'
-                      : 'text-destructive text-xs font-semibold'
-                  }
-                >
-                  {formatPct(item.change_24h_pct)}
+                <p className="text-xs font-semibold">
+                  <LiveChangePct
+                    symbol={item.symbol}
+                    price={item.price}
+                    changePct={item.change_24h_pct}
+                  />
                 </p>
               </div>
 

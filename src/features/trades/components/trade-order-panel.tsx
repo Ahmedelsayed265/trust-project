@@ -1,6 +1,9 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { Fragment, useEffect, useRef } from 'react';
+import { PredictionCard } from '@/features/ai-insights/components/prediction-card';
+import { RiskInsightCard } from '@/features/ai-insights/components/risk-insight-card';
+import { hasAiCoverage } from '@/features/ai-insights/lib/ai-display';
 import type { Signal } from '@/features/ai-signals/types';
 import type { MarketSymbol } from '@/features/markets/types';
 import type { PortfolioPosition } from '@/features/portfolio/types';
@@ -61,6 +64,12 @@ export function TradeOrderPanel({
       <div className="flex flex-col gap-4">
         <OrderSummary preview={preview} />
         <TradeAiSignal signal={signal} onApply={onApplySignal} />
+        {market && hasAiCoverage(market.asset_class) ? (
+          <Fragment key={market.symbol}>
+            <PredictionCard symbol={market.symbol} />
+            <RiskInsightCard symbol={market.symbol} />
+          </Fragment>
+        ) : null}
       </div>
       <OpenPositions
         positions={positions}

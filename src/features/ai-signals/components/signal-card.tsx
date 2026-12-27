@@ -18,7 +18,8 @@ import {
 } from '@/features/ai-signals/lib/signal-display';
 import type { Signal } from '@/features/ai-signals/types';
 import { cn } from '@/lib/utils';
-import { formatMoney } from '@/shared/trading';
+import { formatPrice } from '@/shared/trading';
+import { LivePrice } from '@/shared/realtime';
 
 export function SignalCard({ signal }: { signal: Signal }) {
   const t = useTranslations('AiSignals');
@@ -41,11 +42,32 @@ export function SignalCard({ signal }: { signal: Signal }) {
         : signal.strength === 'watch'
           ? t('strengthWatch')
           : signal.strength;
+  const statusText =
+    signal.status === 'closed'
+      ? t('statusClosed')
+      : signal.status === 'expired'
+        ? t('statusExpired')
+        : signal.status;
   const iconBg =
     ASSET_ICON_BG[signal.asset_class] ??
     (buy
       ? 'text-success bg-emerald-50 dark:bg-emerald-950/40'
       : 'text-destructive bg-red-50 dark:bg-red-950/40');
+
+  const entry = [signal.entry_low, signal.entry_high]
+    .filter((price) => price != null)
+    .map((price) => formatPrice(price));
+  const levels = [
+    { label: t('entry'), value: [...new Set(entry)].join(' – ') },
+    {
+      label: t('stopLoss'),
+      value: signal.stop_loss != null ? formatPrice(signal.stop_loss) : '',
+    },
+    {
+      label: t('takeProfit'),
+      value: signal.take_profit != null ? formatPrice(signal.take_profit) : '',
+    },
+  ].filter((level) => level.value);
 
   return (
     <Card>
@@ -104,7 +126,7 @@ export function SignalCard({ signal }: { signal: Signal }) {
           </Badge>
           {signal.status !== 'active' && (
             <span className="text-muted-foreground text-right text-[11px] capitalize">
-              {signal.status}
+              {statusText}
               {signal.outcome ? ` · ${signal.outcome}` : null}
               {signal.result_pct != null
                 ? ` · ${signal.result_pct > 0 ? '+' : ''}${signal.result_pct}%`
@@ -117,7 +139,13 @@ export function SignalCard({ signal }: { signal: Signal }) {
         <div className="flex items-center justify-between text-sm">
           <span className="text-muted-foreground">{t('spotPrice')}</span>
           <span className="text-foreground font-semibold">
-            {formatMoney(signal.price)}
+            {/* "Spot" is the market now for a live signal; a closed one keeps
+                the price it was issued at. */}
+            {signal.status === 'active' && signal.symbol ? (
+              <LivePrice symbol={signal.symbol} price={signal.price} />
+            ) : (
+              formatPrice(signal.price)
+            )}
           </span>
         </div>
         <div>
@@ -139,10 +167,30 @@ export function SignalCard({ signal }: { signal: Signal }) {
             />
           </div>
         </div>
+        {levels.length ? (
+          <dl className="grid grid-cols-3 gap-2 text-sm">
+            {levels.map((level) => (
+              <div key={level.label} className="min-w-0">
+                <dt className="text-muted-foreground text-xs">{level.label}</dt>
+                <dd className="font-semibold tabular-nums">
+                  <span dir="ltr">{level.value}</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {signal.rationale.length ? (
+          <ul className="text-muted-foreground list-disc space-y-1 ps-5 text-xs">
+            {signal.rationale.map((reason) => (
+              <li key={reason}>{reason}</li>
+            ))}
+          </ul>
+        ) : null}
         {locked ? (
           <Button
             variant="outline"
             className="h-9 w-full rounded-xl"
+            nativeButton={false}
             render={<Link href="/profile/plans" />}
           >
             <Lock className="size-3.5" />
@@ -150,11 +198,16 @@ export function SignalCard({ signal }: { signal: Signal }) {
               ? t('unlockWithPlan', { plan: planName })
               : t('upgradeUnlock')}
           </Button>
-        ) : (
+        ) : signal.status !== 'active' ? null : (
           <Button
             variant="outline"
             className="h-9 w-full rounded-xl"
-            render={<Link href="/trades" />}
+            nativeButton={false}
+            render={
+              <Link
+                href={`/trades?symbol=${encodeURIComponent(signal.symbol)}`}
+              />
+            }
           >
             {t('actOnSignal')}
           </Button>

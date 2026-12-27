@@ -4,6 +4,9 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { PredictionCard } from '@/features/ai-insights/components/prediction-card';
+import { RiskInsightCard } from '@/features/ai-insights/components/risk-insight-card';
+import { hasAiCoverage } from '@/features/ai-insights/lib/ai-display';
 import { MarketDetailHero } from '@/features/markets/components/market-detail-hero';
 import { RelatedMarketsSection } from '@/features/markets/components/related-markets-section';
 import { useMarketDetail } from '@/features/markets/hooks/use-market-detail';
@@ -16,7 +19,7 @@ export function MarketDetailView({
   initialData: MarketSymbolDetail;
 }) {
   const tCommon = useTranslations('Common');
-  const { watching, onToggleWatchlist, assetClassLabel, stats } =
+  const { data, watching, onToggleWatchlist, assetClassLabel, stats } =
     useMarketDetail(initialData);
 
   return (
@@ -28,6 +31,7 @@ export function MarketDetailView({
           <Button
             variant="outline"
             className="rounded-xl"
+            nativeButton={false}
             render={<Link href="/markets" />}
           >
             <ArrowLeft className="size-4 rtl:rotate-180" />
@@ -37,12 +41,22 @@ export function MarketDetailView({
       />
 
       <MarketDetailHero
-        data={initialData}
+        data={data}
         watching={watching}
         assetClassLabel={assetClassLabel(initialData.asset_class)}
         stats={stats}
         onToggleWatchlist={onToggleWatchlist}
       />
+
+      {hasAiCoverage(initialData.asset_class) ? (
+        <div
+          key={initialData.symbol}
+          className="grid items-start gap-4 sm:gap-5 lg:grid-cols-2"
+        >
+          <PredictionCard symbol={initialData.symbol} />
+          <RiskInsightCard symbol={initialData.symbol} />
+        </div>
+      ) : null}
 
       <RelatedMarketsSection items={initialData.related} />
     </div>

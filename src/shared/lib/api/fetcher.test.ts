@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+vi.mock('next-intl/server', () => ({ getLocale: async () => 'ar' }));
+
 describe('api fetcher', () => {
   beforeEach(() => {
     process.env.API_URL = 'https://api.test/api';
@@ -34,6 +36,7 @@ describe('api fetcher', () => {
     const [url, init] = fetchMock.mock.calls[0]!;
     expect(String(url)).toBe('https://api.test/api/help?category=trading');
     expect((init?.headers as Headers).get('Authorization')).toBe('Bearer abc');
+    expect((init?.headers as Headers).get('lang')).toBe('ar');
     expect((init?.headers as Headers).get('Accept')).toBe('application/json');
   });
 

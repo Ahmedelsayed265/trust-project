@@ -5,6 +5,7 @@ import { useFormContext } from 'react-hook-form';
 import type { OrderSummaryPreviewState } from '@/features/trades/hooks/use-order-summary-preview';
 import type { OrderFormValues } from '@/features/trades/schemas/order';
 import type { MarketSymbol } from '@/features/markets/types';
+import { useLivePrice } from '@/shared/realtime';
 
 export const ORDER_PERCENT_PRESETS = [25, 50, 75, 100] as const;
 
@@ -46,8 +47,12 @@ export function useOrderEntry({
   const baseAsset = market?.base_asset ?? 'BTC';
   const displayCurrency = summary?.currency ?? quoteAsset;
   const power = summary?.buying_power ?? buyingPower;
-  const displayPrice =
-    summary?.market_price ?? summary?.price ?? market?.price ?? null;
+  // The live tick first: the preview is re-fetched as the market moves, but
+  // between ticks and re-fetches the header must not lag the market.
+  const livePrice = useLivePrice(market?.symbol ?? pair ?? '', Number.NaN);
+  const displayPrice = Number.isFinite(livePrice)
+    ? livePrice
+    : (summary?.market_price ?? summary?.price ?? market?.price ?? null);
   const sparkline =
     market?.sparkline?.length && market.sparkline.length > 1
       ? market.sparkline

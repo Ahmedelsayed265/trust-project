@@ -85,6 +85,7 @@ export function ProfileHero() {
             </ul>
             <Button
               className="h-10 w-full rounded-xl"
+              nativeButton={false}
               render={<Link href="/profile/plans" />}
             >
               {t('managePlan')}

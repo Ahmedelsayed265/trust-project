@@ -65,8 +65,10 @@ export function PortfolioPerformance({
                 positive ? 'text-success' : 'text-destructive',
               )}
             >
-              {formatSignedMoney(history.change, currency)} (
-              {formatPct(history.change_pct)}){' '}
+              <span dir="ltr" className="inline-block">
+                {formatSignedMoney(history.change, currency)} (
+                {formatPct(history.change_pct)})
+              </span>{' '}
               <span className="text-muted-foreground">
                 {t('pastRange', { range: rangeId })}
               </span>

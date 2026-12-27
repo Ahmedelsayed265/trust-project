@@ -132,7 +132,8 @@
     "logOut": "تسجيل الخروج",
     "logOutAlt": "تسجيل الخروج",
     "navigation": "التنقل",
-    "myAccount": "حسابي"
+    "myAccount": "حسابي",
+    "aiChat": "محادثة AI"
   },
   "Header": {
     "toggleSidebar": "تبديل الشريط الجانبي",
@@ -426,7 +427,7 @@
     "topLoser": "الأكثر خسارة",
     "aiInsights": "رؤى السوق بالذكاء الاصطناعي",
     "aiInsightsDesc": "احصل على رؤى وتحليل ذكي لأي أصل في الوقت الفعلي.",
-    "askAi": "اسأل الذكاء الاصطناعي",
+    "askAi": "اسأل الـ AI",
     "relatedMarkets": "أسواق ذات صلة",
     "signalsCount": "الإشارات ({count})",
     "showingCount": "عرض {filtered} من {total} سوقاً",
@@ -443,7 +444,8 @@
       "metals": "معادن",
       "forex": "فوركس",
       "indices": "مؤشرات"
-    }
+    },
+    "askAiQuery": "ما توقعاتك لـ {symbol} اليوم؟"
   },
   "Trades": {
     "title": "التداولات",
@@ -682,15 +684,23 @@
     "loadError": "تعذّر تحميل الإشارات",
     "openTradeDesk": "فتح مكتب التداول",
     "emptyHint": "جرّب حالة أو اتجاهاً أو رمزاً آخر.",
+    "emptyActive": "لا توجد إشارات نشطة تطابق اختيارك الآن",
+    "showAll": "عرض كل الإشارات",
     "status": "الحالة",
     "strength": "القوة",
     "symbol": "الرمز",
     "updated": "تم التحديث {label}",
     "pageOf": "صفحة {current} من {last}",
     "totalSuffix": "· {total} إجمالي",
-    "prev": "السابق"
+    "prev": "السابق",
+    "entry": "الدخول",
+    "stopLoss": "وقف الخسارة",
+    "takeProfit": "جني الأرباح"
   },
   "AiChat": {
+    "copy": "نسخ",
+    "copied": "تم النسخ",
+    "copyFailed": "تعذّر النسخ",
     "title": "الدردشة مع مساعد الذكاء الاصطناعي",
     "description": "اسأل عن الأسواق والإشارات والمخاطر وميزات TrustAI.",
     "viewAiSignals": "عرض إشارات ال AI",
@@ -707,7 +717,8 @@
     "conversations": "المحادثات",
     "thinking": "جارٍ التفكير…",
     "disclaimer": "ردود الذكاء الاصطناعي تعليمية وليست نصيحة مالية.",
-    "deleteAria": "حذف {title}"
+    "deleteAria": "حذف {title}",
+    "basicAssistant": "أنت تستخدم المساعد الأساسي. المساعد الكامل يتذكر تفضيلاتك."
   },
   "Watchlist": {
     "title": "قائمة المتابعة",
@@ -1248,5 +1259,58 @@
     "termsDescription": "شروط الخدمة لمنصة تداول TrustAI.",
     "privacyTitle": "سياسة الخصوصية",
     "privacyDescription": "سياسة الخصوصية لمنصة تداول TrustAI."
+  },
+  "Realtime": {
+    "live": "مباشر",
+    "connecting": "جارٍ الاتصال",
+    "offline": "غير متصل",
+    "liveHint": "الأسعار في هذه الصفحة تتحدّث لحظة بلحظة",
+    "connectingHint": "جارٍ إعادة الاتصال بالأسعار المباشرة — المعروض هو آخر قيمة معروفة",
+    "offlineHint": "التحديث المباشر متوقف — الأسعار كما كانت عند فتح الصفحة"
+  },
+  "AiInsights": {
+    "predictionTitle": "قراءة الـ AI",
+    "riskTitle": "الأخبار والمخاطر",
+    "riskDescription": "دعم لتقييم المخاطر من الأخبار الحديثة، ولا ينشئ إشارة شراء أو بيع.",
+    "latestTitle": "آخر قراءات الـ AI",
+    "refresh": "تحديث قراءة الـ AI",
+    "upgrade": "عرض الباقات",
+    "expired": "قراءة قديمة",
+    "holdExplain": "لا توجد فرصة واضحة الآن، لذلك يقترح الـ AI الانتظار.",
+    "passedChecks": "اجتازت هذه القراءة فحوصات التكلفة والمخاطر.",
+    "blockedByChecks": "للعلم فقط: لم تجتز فحوصات التكلفة والمخاطر.",
+    "horizon": "المدى الزمني",
+    "minutes": "{count, plural, one {دقيقة واحدة} two {دقيقتان} few {# دقائق} other {# دقيقة}}",
+    "priceAtRead": "السعر وقت القراءة",
+    "readAt": "وقت القراءة",
+    "disclaimer": "ناتج من الـ AI لأغراض البحث فقط، وليس نصيحة مالية.",
+    "riskDisclaimer": "ناتج من الـ AI بعد بحث في الأخبار. راجع المصادر.",
+    "sources": "المصادر",
+    "analyse": "حلّل الأخبار والمخاطر",
+    "analyseAgain": "حلّل مرة أخرى",
+    "analysing": "جارٍ قراءة الأخبار… حتى دقيقة",
+    "decision": {
+      "buy": "شراء",
+      "sell": "بيع",
+      "hold": "انتظار"
+    },
+    "riskLevel": {
+      "low": "مخاطر منخفضة",
+      "medium": "مخاطر متوسطة",
+      "high": "مخاطر مرتفعة",
+      "critical": "مخاطر حرجة"
+    },
+    "sentiment": {
+      "positive": "أخبار إيجابية",
+      "neutral": "أخبار محايدة",
+      "negative": "أخبار سلبية",
+      "mixed": "أخبار متباينة"
+    },
+    "error": {
+      "plan_required": "هذه الميزة غير متاحة في باقتك.",
+      "no_prediction": "لا توجد قراءة بعد. تظهر خلال دقيقة أو دقيقتين أثناء فتح السوق.",
+      "market_closed": "هذا السوق مغلق الآن، فلا توجد بيانات حديثة لتحليلها.",
+      "unavailable": "تعذّر على الـ AI الرد الآن. حاول مرة أخرى بعد قليل."
+    }
   }
 }

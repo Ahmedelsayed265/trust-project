@@ -9,9 +9,10 @@ import { ChangeIndicator } from '@/shared/components/change-indicator';
 import type { ConnectedAccount } from '@/features/accounts/types';
 import type { PortfolioData } from '@/features/portfolio/types';
 import { formatMoney, formatPct, formatSignedMoney } from '@/shared/trading';
+import { useLivePortfolio } from '@/shared/realtime';
 
 export function AccountSummary({
-  portfolio,
+  portfolio: apiPortfolio,
   account,
   loading,
   error,
@@ -23,6 +24,7 @@ export function AccountSummary({
 }) {
   const t = useTranslations('Trades');
   const tCommon = useTranslations('Common');
+  const portfolio = useLivePortfolio(apiPortfolio);
   const currency = portfolio?.currency ?? account?.quote_asset ?? 'USD';
   const positive = (portfolio?.day_pnl ?? 0) >= 0;
   const PnlIcon = positive ? TrendingUp : TrendingDown;
@@ -93,6 +95,7 @@ export function AccountSummary({
                   size="sm"
                   variant="outline"
                   className="rounded-xl"
+                  nativeButton={false}
                   render={<Link href="/accounts" />}
                 >
                   {tCommon('connectAccount')}

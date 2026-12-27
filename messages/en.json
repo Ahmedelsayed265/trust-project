@@ -132,7 +132,8 @@
     "logOut": "Log Out",
     "logOutAlt": "Log out",
     "navigation": "Navigation",
-    "myAccount": "My Account"
+    "myAccount": "My Account",
+    "aiChat": "AI Chat"
   },
   "Header": {
     "toggleSidebar": "Toggle sidebar",
@@ -443,7 +444,8 @@
       "metals": "Metal",
       "forex": "Forex",
       "indices": "Index"
-    }
+    },
+    "askAiQuery": "What's the outlook for {symbol} today?"
   },
   "Trades": {
     "title": "Trades",
@@ -682,15 +684,23 @@
     "loadError": "Couldn't load signals",
     "openTradeDesk": "Open Trade Desk",
     "emptyHint": "Try another status, side, or symbol.",
+    "emptyActive": "No active signals match right now",
+    "showAll": "Show all signals",
     "status": "Status",
     "strength": "Strength",
     "symbol": "Symbol",
     "updated": "Updated {label}",
     "pageOf": "Page {current} of {last}",
     "totalSuffix": "· {total} total",
-    "prev": "Prev"
+    "prev": "Prev",
+    "entry": "Entry",
+    "stopLoss": "Stop loss",
+    "takeProfit": "Take profit"
   },
   "AiChat": {
+    "copy": "Copy",
+    "copied": "Copied",
+    "copyFailed": "Couldn't copy",
     "title": "Chat with AI Assistant",
     "description": "Ask about markets, signals, risk, and TrustAI features.",
     "viewAiSignals": "View AI Signals",
@@ -707,7 +717,8 @@
     "conversations": "Conversations",
     "thinking": "Thinking…",
     "disclaimer": "AI responses are educational and not financial advice.",
-    "deleteAria": "Delete {title}"
+    "deleteAria": "Delete {title}",
+    "basicAssistant": "You are using the basic assistant. The full AI assistant remembers your preferences."
   },
   "Watchlist": {
     "title": "Watchlist",
@@ -1240,5 +1251,58 @@
     "termsDescription": "Terms of Service for the TrustAI trading platform.",
     "privacyTitle": "Privacy Policy",
     "privacyDescription": "Privacy Policy for the TrustAI trading platform."
+  },
+  "Realtime": {
+    "live": "Live",
+    "connecting": "Connecting",
+    "offline": "Offline",
+    "liveHint": "Prices on this page update as they move",
+    "connectingHint": "Reconnecting to live prices — what you see is the last known value",
+    "offlineHint": "Live updates are off — prices are as of page load"
+  },
+  "AiInsights": {
+    "predictionTitle": "AI read",
+    "riskTitle": "News and risk",
+    "riskDescription": "Risk support from recent news. It never creates a buy or sell signal.",
+    "latestTitle": "Latest AI reads",
+    "refresh": "Refresh AI read",
+    "upgrade": "See plans",
+    "expired": "Out of date",
+    "holdExplain": "No clear opportunity right now, so the AI suggests waiting.",
+    "passedChecks": "This read passed the cost and risk checks.",
+    "blockedByChecks": "For information only: it did not pass the cost and risk checks.",
+    "horizon": "Time horizon",
+    "minutes": "{count, plural, one {# minute} other {# minutes}}",
+    "priceAtRead": "Price at the time",
+    "readAt": "Read at",
+    "disclaimer": "AI-generated for research only. Not financial advice.",
+    "riskDisclaimer": "AI-generated from news search. Check the sources.",
+    "sources": "Sources",
+    "analyse": "Analyse news and risk",
+    "analyseAgain": "Analyse again",
+    "analysing": "Reading the news… up to a minute",
+    "decision": {
+      "buy": "Buy",
+      "sell": "Sell",
+      "hold": "Wait"
+    },
+    "riskLevel": {
+      "low": "Low risk",
+      "medium": "Medium risk",
+      "high": "High risk",
+      "critical": "Critical risk"
+    },
+    "sentiment": {
+      "positive": "Positive news",
+      "neutral": "Neutral news",
+      "negative": "Negative news",
+      "mixed": "Mixed news"
+    },
+    "error": {
+      "plan_required": "This is not included in your plan.",
+      "no_prediction": "No AI read yet. It appears within a minute or two while the market is open.",
+      "market_closed": "This market is closed, so there is no fresh data to analyse.",
+      "unavailable": "The AI couldn't answer right now. Try again shortly."
+    }
   }
 }

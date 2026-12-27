@@ -17,6 +17,7 @@ import { PortfolioPerformance } from '@/features/portfolio/components/portfolio-
 import { PortfolioStats } from '@/features/portfolio/components/portfolio-stats';
 import { usePortfolio } from '@/features/portfolio/hooks/use-portfolio';
 import { buildHoldings } from '@/features/portfolio/lib/portfolio-data';
+import { liveEquityDelta, useLivePositions } from '@/shared/realtime';
 import type {
   PortfolioAllocationSlice,
   PortfolioBalancesData,
@@ -47,9 +48,14 @@ export function PortfolioView({
     initialOrders,
   });
 
+  // Holdings are built from live-marked positions, so their mark, value,
+  // P&L and allocation share all move with the market.
+  const livePositions = useLivePositions(portfolio.positions);
+  const liveEquity =
+    portfolio.equity + liveEquityDelta(portfolio.positions, livePositions);
   const holdings = useMemo(
-    () => buildHoldings(portfolio.positions, allocation, portfolio.equity),
-    [portfolio.positions, portfolio.equity, allocation],
+    () => buildHoldings(livePositions, allocation, liveEquity),
+    [livePositions, liveEquity, allocation],
   );
 
   const hasAccounts = portfolio.accounts.length > 0;

@@ -9,7 +9,8 @@ import {
 } from '@/features/markets/lib/market-display';
 import type { MarketSymbolDetail } from '@/features/markets/types';
 import { toggleWatchlistAction } from '@/features/watchlist/actions/watchlist';
-import { formatMoney } from '@/shared/trading';
+import { formatPrice } from '@/shared/trading';
+import { useLiveQuote } from '@/shared/realtime';
 
 export function useMarketDetail(initialData: MarketSymbolDetail) {
   const t = useTranslations('Markets');
@@ -17,6 +18,9 @@ export function useMarketDetail(initialData: MarketSymbolDetail) {
     isWatchlisted(initialData.is_watchlisted),
   );
   const [, startToggle] = useTransition();
+  // The page was rendered from the API; ticks move the price, the change and
+  // the session range on top of it.
+  const data = useLiveQuote(initialData);
 
   function assetClassLabel(assetClass: string) {
     if (
@@ -49,8 +53,15 @@ export function useMarketDetail(initialData: MarketSymbolDetail) {
   }
 
   const stats = [
-    { label: t('high24h'), value: formatMoney(initialData.high_24h ?? 0) },
-    { label: t('low24h'), value: formatMoney(initialData.low_24h ?? 0) },
+    // An unknown high is a dash, not "$0.00" — zero is a price.
+    {
+      label: t('high24h'),
+      value: data.high_24h != null ? formatPrice(data.high_24h) : '—',
+    },
+    {
+      label: t('low24h'),
+      value: data.low_24h != null ? formatPrice(data.low_24h) : '—',
+    },
     {
       label: t('volume24h'),
       value:
@@ -68,6 +79,7 @@ export function useMarketDetail(initialData: MarketSymbolDetail) {
   ];
 
   return {
+    data,
     watching,
     onToggleWatchlist,
     assetClassLabel,

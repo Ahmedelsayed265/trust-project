@@ -38,6 +38,7 @@ export function TradeAiSignal({
           <Button
             variant="outline"
             className="rounded-xl"
+            nativeButton={false}
             render={<Link href="/ai-signals" />}
           >
             {t('browseSignals')}
@@ -151,6 +152,7 @@ export function TradeAiSignal({
           <Button
             variant="outline"
             className="rounded-xl"
+            nativeButton={false}
             render={<Link href="/ai-signals" />}
           >
             {t('viewSignals')}

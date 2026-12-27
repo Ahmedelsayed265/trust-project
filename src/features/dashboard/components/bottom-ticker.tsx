@@ -1,10 +1,15 @@
+'use client';
+
 import type { MarketTickerItem } from '@/features/markets/types';
 import { formatMoney, formatPct } from '@/shared/trading';
+import { LiveValue, useLiveQuotes } from '@/shared/realtime';
 
 function TickerItems({ items }: { items: MarketTickerItem[] }) {
+  const live = useLiveQuotes(items);
+
   return (
     <>
-      {items.map((item) => (
+      {live.map((item) => (
         <div
           key={item.symbol}
           className="flex shrink-0 items-center gap-2 px-6 text-sm"
@@ -12,9 +17,13 @@ function TickerItems({ items }: { items: MarketTickerItem[] }) {
           <span className="text-foreground font-semibold">
             {item.display_symbol || item.symbol}
           </span>
-          <span className="text-muted-foreground">
+          <LiveValue
+            tick={item.tick}
+            direction={item.direction}
+            className="text-muted-foreground px-0.5 tabular-nums"
+          >
             {formatMoney(item.price)}
-          </span>
+          </LiveValue>
           <span
             className={
               item.is_positive
@@ -22,7 +31,7 @@ function TickerItems({ items }: { items: MarketTickerItem[] }) {
                 : 'text-destructive font-semibold'
             }
           >
-            {formatPct(item.change_24h_pct)}
+            {formatPct(item.change_24h_pct ?? 0)}
           </span>
         </div>
       ))}

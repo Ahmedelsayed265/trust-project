@@ -201,6 +201,46 @@
   animation: ticker-scroll 30s linear infinite;
 }
 
+/*
+ * A price that just ticked flashes in its direction, then settles. The span is
+ * re-keyed on every tick so the animation restarts even when the same
+ * direction repeats.
+ */
+@keyframes tick-up {
+  0% {
+    background-color: color-mix(in oklab, var(--success) 28%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes tick-down {
+  0% {
+    background-color: color-mix(in oklab, var(--destructive) 28%, transparent);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.animate-tick-up {
+  animation: tick-up 1.1s ease-out;
+  border-radius: 4px;
+}
+
+.animate-tick-down {
+  animation: tick-down 1.1s ease-out;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-tick-up,
+  .animate-tick-down {
+    animation: none;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 4px;
 }

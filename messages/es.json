@@ -132,7 +132,8 @@
     "logOut": "Cerrar sesión",
     "logOutAlt": "Cerrar sesión",
     "navigation": "Navegación",
-    "myAccount": "Mi cuenta"
+    "myAccount": "Mi cuenta",
+    "aiChat": "Chat de IA"
   },
   "Header": {
     "toggleSidebar": "Alternar barra lateral",
@@ -443,7 +444,8 @@
       "metals": "Metales",
       "forex": "Forex",
       "indices": "Índices"
-    }
+    },
+    "askAiQuery": "¿Cuál es la perspectiva de {symbol} hoy?"
   },
   "Trades": {
     "title": "Operaciones",
@@ -682,15 +684,23 @@
     "loadError": "No se pudieron cargar las señales",
     "openTradeDesk": "Abrir mesa de trading",
     "emptyHint": "Prueba otro estado, lado o símbolo.",
+    "emptyActive": "No hay señales activas que coincidan ahora",
+    "showAll": "Ver todas las señales",
     "status": "Estado",
     "strength": "Fuerza",
     "symbol": "Símbolo",
     "updated": "Actualizado {label}",
     "pageOf": "Página {current} de {last}",
     "totalSuffix": "· {total} en total",
-    "prev": "Ant."
+    "prev": "Ant.",
+    "entry": "Entrada",
+    "stopLoss": "Stop loss",
+    "takeProfit": "Toma de ganancias"
   },
   "AiChat": {
+    "copy": "Copiar",
+    "copied": "Copiado",
+    "copyFailed": "No se pudo copiar",
     "title": "Chatea con el asistente de IA",
     "description": "Pregunta sobre mercados, señales, riesgo y funciones de TrustAI.",
     "viewAiSignals": "Ver señales de IA",
@@ -707,7 +717,8 @@
     "conversations": "Conversaciones",
     "thinking": "Pensando…",
     "disclaimer": "Las respuestas de IA son educativas y no constituyen asesoramiento financiero.",
-    "deleteAria": "Eliminar {title}"
+    "deleteAria": "Eliminar {title}",
+    "basicAssistant": "Estás usando el asistente básico. El asistente completo recuerda tus preferencias."
   },
   "Watchlist": {
     "title": "Lista de seguimiento",
@@ -1240,5 +1251,58 @@
     "termsDescription": "Términos del servicio de la plataforma de trading TrustAI.",
     "privacyTitle": "Política de privacidad",
     "privacyDescription": "Política de privacidad de la plataforma de trading TrustAI."
+  },
+  "Realtime": {
+    "live": "En vivo",
+    "connecting": "Conectando",
+    "offline": "Sin conexión",
+    "liveHint": "Los precios de esta página se actualizan al moverse",
+    "connectingHint": "Reconectando a precios en vivo — ves el último valor conocido",
+    "offlineHint": "Actualizaciones en vivo desactivadas — precios al cargar la página"
+  },
+  "AiInsights": {
+    "predictionTitle": "Lectura de la IA",
+    "riskTitle": "Noticias y riesgo",
+    "riskDescription": "Apoyo de riesgo a partir de noticias recientes. Nunca crea una señal de compra o venta.",
+    "latestTitle": "Últimas lecturas de la IA",
+    "refresh": "Actualizar lectura de la IA",
+    "upgrade": "Ver planes",
+    "expired": "Desactualizada",
+    "holdExplain": "No hay una oportunidad clara ahora, así que la IA sugiere esperar.",
+    "passedChecks": "Esta lectura superó los controles de coste y riesgo.",
+    "blockedByChecks": "Solo informativa: no superó los controles de coste y riesgo.",
+    "horizon": "Horizonte",
+    "minutes": "{count, plural, one {# minuto} other {# minutos}}",
+    "priceAtRead": "Precio en ese momento",
+    "readAt": "Leído",
+    "disclaimer": "Generado por IA solo para investigación. No es asesoramiento financiero.",
+    "riskDisclaimer": "Generado por IA a partir de noticias. Revisa las fuentes.",
+    "sources": "Fuentes",
+    "analyse": "Analizar noticias y riesgo",
+    "analyseAgain": "Analizar de nuevo",
+    "analysing": "Leyendo las noticias… hasta un minuto",
+    "decision": {
+      "buy": "Comprar",
+      "sell": "Vender",
+      "hold": "Esperar"
+    },
+    "riskLevel": {
+      "low": "Riesgo bajo",
+      "medium": "Riesgo medio",
+      "high": "Riesgo alto",
+      "critical": "Riesgo crítico"
+    },
+    "sentiment": {
+      "positive": "Noticias positivas",
+      "neutral": "Noticias neutrales",
+      "negative": "Noticias negativas",
+      "mixed": "Noticias mixtas"
+    },
+    "error": {
+      "plan_required": "No está incluido en tu plan.",
+      "no_prediction": "Aún no hay lectura. Aparece en uno o dos minutos con el mercado abierto.",
+      "market_closed": "Este mercado está cerrado, así que no hay datos recientes que analizar.",
+      "unavailable": "La IA no pudo responder ahora. Inténtalo de nuevo en breve."
+    }
   }
 }

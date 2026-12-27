@@ -2,7 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import { Link } from '@/i18n/navigation';
 import type { WatchlistItem } from '@/features/watchlist/types';
 import { Sparkline } from '@/shared/components/sparkline';
-import { formatMoney, formatPct } from '@/shared/trading';
+import { LiveChangePct, LivePrice } from '@/shared/realtime';
 import { cn } from '@/lib/utils';
 
 type MarketHighlightsProps = {
@@ -64,18 +64,16 @@ export async function MarketHighlights({ items }: MarketHighlightsProps) {
                 </div>
               ) : null}
 
-              <div className="min-w-[88px] text-right">
+              <div className="min-w-[88px] text-end">
                 <p className="text-foreground text-sm font-semibold">
-                  {formatMoney(market.price)}
+                  <LivePrice symbol={market.symbol} price={market.price} />
                 </p>
-                <p
-                  className={
-                    market.is_positive
-                      ? 'text-success text-xs font-semibold'
-                      : 'text-destructive text-xs font-semibold'
-                  }
-                >
-                  {formatPct(market.change_24h_pct)}
+                <p className="text-xs font-semibold">
+                  <LiveChangePct
+                    symbol={market.symbol}
+                    price={market.price}
+                    changePct={market.change_24h_pct}
+                  />
                 </p>
               </div>
             </div>

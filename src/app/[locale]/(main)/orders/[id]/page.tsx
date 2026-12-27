@@ -28,6 +28,7 @@ export default async function OrderDetailPage({
         <Button
           variant="outline"
           className="mt-4 rounded-xl"
+          nativeButton={false}
           render={<Link href="/orders" />}
         >
           {t('backToOrders')}

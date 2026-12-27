@@ -4,6 +4,7 @@ import {
   getChatSuggestionsAction,
 } from '@/features/ai-chat/actions/chat';
 import { AiChatView } from '@/features/ai-chat';
+import { getAiOverviewAction } from '@/features/ai-insights/actions/get-ai';
 
 export default async function AiChatPage({
   searchParams,
@@ -12,9 +13,10 @@ export default async function AiChatPage({
 }) {
   const t = await getTranslations('AiChat');
   const params = await searchParams;
-  const [listResult, suggestionsResult] = await Promise.all([
+  const [listResult, suggestionsResult, overview] = await Promise.all([
     getChatListAction({ per_page: 20 }),
     getChatSuggestionsAction(),
+    getAiOverviewAction(),
   ]);
 
   if (!listResult.ok) {
@@ -40,6 +42,7 @@ export default async function AiChatPage({
       initialList={listResult.data}
       initialSuggestions={suggestions}
       initialQuery={params.q?.trim() || ''}
+      chatbot={overview.ok ? overview.data.capabilities.chatbot : null}
     />
   );
 }

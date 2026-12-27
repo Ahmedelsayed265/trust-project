@@ -6,6 +6,7 @@ import {
   Briefcase,
   Link2,
   Sparkles,
+  MessageCircle,
   Star,
   Newspaper,
   CalendarDays,
@@ -25,6 +26,7 @@ export type NavItem = {
     | 'portfolio'
     | 'accounts'
     | 'aiSignals'
+    | 'aiChat'
     | 'watchlist'
     | 'news'
     | 'calendar'
@@ -45,6 +47,7 @@ export const primaryNav: NavItem[] = [
   { labelKey: 'portfolio', icon: Briefcase, href: '/portfolio' },
   { labelKey: 'accounts', icon: Link2, href: '/accounts' },
   { labelKey: 'aiSignals', icon: Sparkles, href: '/ai-signals' },
+  { labelKey: 'aiChat', icon: MessageCircle, href: '/ai-chat' },
 ];
 
 export const secondaryNav: NavItem[] = [

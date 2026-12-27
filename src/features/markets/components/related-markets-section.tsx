@@ -6,7 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { marketIconBg } from '@/features/markets/lib/market-display';
 import type { MarketSymbol } from '@/features/markets/types';
 import { cn } from '@/lib/utils';
-import { formatMoney, formatPct } from '@/shared/trading';
+import { LiveChangePct, LivePrice } from '@/shared/realtime';
 
 type RelatedMarketsSectionProps = {
   items: MarketSymbol[];
@@ -59,16 +59,14 @@ function RelatedMarketCard({ item }: { item: MarketSymbol }) {
           </div>
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-foreground text-sm font-semibold">
-              {formatMoney(item.price)}
+              <LivePrice symbol={item.symbol} price={item.price} />
             </span>
-            <span
-              className={cn(
-                'text-xs font-semibold',
-                item.is_positive ? 'text-success' : 'text-destructive',
-              )}
-            >
-              {formatPct(item.change_24h_pct)}
-            </span>
+            <LiveChangePct
+              symbol={item.symbol}
+              price={item.price}
+              changePct={item.change_24h_pct}
+              className="text-xs font-semibold"
+            />
           </div>
         </CardContent>
       </Card>

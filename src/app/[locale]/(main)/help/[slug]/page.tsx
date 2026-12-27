@@ -21,6 +21,7 @@ export default async function HelpArticlePage({
         <Button
           variant="outline"
           className="mt-4 rounded-xl"
+          nativeButton={false}
           render={<Link href="/help" />}
         >
           Back to help

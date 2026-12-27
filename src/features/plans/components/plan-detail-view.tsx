@@ -24,6 +24,7 @@ export function PlanDetailView({ plan }: { plan: Plan }) {
           variant="ghost"
           size="sm"
           className="text-muted-foreground mb-2 -ml-2 h-8 gap-1.5 px-2"
+          nativeButton={false}
           render={<Link href="/profile/plans" />}
         >
           <ArrowLeft className="size-3.5 rtl:rotate-180" />

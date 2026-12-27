@@ -4,12 +4,20 @@ import {
   getSignalsStatsAction,
 } from '@/features/ai-signals/actions/get-signals';
 import { AiSignalsView } from '@/features/ai-signals';
+import { getAiPredictionsAction } from '@/features/ai-insights/actions/get-ai';
+import { LatestReads } from '@/features/ai-insights/components/latest-reads';
 
-export default async function AiSignalsPage() {
+export default async function AiSignalsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ symbol?: string }>;
+}) {
+  const symbol = (await searchParams).symbol?.trim() || '';
   const t = await getTranslations('AiSignals');
-  const [listResult, statsResult] = await Promise.all([
-    getSignalsAction({ status: 'active', per_page: 20 }),
+  const [listResult, statsResult, readsResult] = await Promise.all([
+    getSignalsAction({ status: 'active', symbol, per_page: 20 }),
     getSignalsStatsAction(),
+    getAiPredictionsAction(),
   ]);
 
   if (!listResult.ok) {
@@ -33,5 +41,13 @@ export default async function AiSignalsPage() {
         strong_signals: 0,
       });
 
-  return <AiSignalsView initialData={listResult.data} initialStats={stats} />;
+  return (
+    <AiSignalsView
+      key={symbol}
+      initialData={listResult.data}
+      initialStats={stats}
+      initialSymbol={symbol}
+      latestReads={<LatestReads result={readsResult} />}
+    />
+  );
 }

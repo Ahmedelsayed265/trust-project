@@ -39,6 +39,7 @@ export async function HelpDetailView({ article }: { article: HelpArticle }) {
           <Button
             variant="outline"
             className="rounded-xl"
+            nativeButton={false}
             render={<Link href="/help" />}
           >
             <ArrowLeft className="size-4 rtl:rotate-180" />

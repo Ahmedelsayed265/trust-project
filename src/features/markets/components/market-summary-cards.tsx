@@ -5,7 +5,8 @@ import { Link } from '@/i18n/navigation';
 import { ArrowRight, Bot } from 'lucide-react';
 import { formatCompactMoney } from '@/features/markets/lib/market-display';
 import type { MarketsSummary } from '@/features/markets/types';
-import { formatMoney, formatPct } from '@/shared/trading';
+import { formatPct } from '@/shared/trading';
+import { LiveChangePct, LivePrice } from '@/shared/realtime';
 
 export function MarketSummaryCards({ summary }: { summary: MarketsSummary }) {
   const t = useTranslations('Markets');
@@ -62,11 +63,14 @@ export function MarketSummaryCards({ summary }: { summary: MarketsSummary }) {
             </p>
             <div className="mt-3 flex items-baseline gap-2">
               <span className="text-foreground text-lg font-bold">
-                {formatMoney(gainer.price)}
+                <LivePrice symbol={gainer.symbol} price={gainer.price} />
               </span>
-              <span className="text-success text-sm font-semibold">
-                {formatPct(gainer.change_24h_pct)}
-              </span>
+              <LiveChangePct
+                symbol={gainer.symbol}
+                price={gainer.price}
+                changePct={gainer.change_24h_pct}
+                className="text-sm font-semibold"
+              />
             </div>
           </>
         ) : (
@@ -87,11 +91,14 @@ export function MarketSummaryCards({ summary }: { summary: MarketsSummary }) {
             </p>
             <div className="mt-3 flex items-baseline gap-2">
               <span className="text-foreground text-lg font-bold">
-                {formatMoney(loser.price)}
+                <LivePrice symbol={loser.symbol} price={loser.price} />
               </span>
-              <span className="text-destructive text-sm font-semibold">
-                {formatPct(loser.change_24h_pct)}
-              </span>
+              <LiveChangePct
+                symbol={loser.symbol}
+                price={loser.price}
+                changePct={loser.change_24h_pct}
+                className="text-sm font-semibold"
+              />
             </div>
           </>
         ) : (

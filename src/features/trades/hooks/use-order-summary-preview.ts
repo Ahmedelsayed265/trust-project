@@ -9,8 +9,17 @@ import {
   type OrderFormValues,
 } from '@/features/trades/schemas/order';
 import { isQuoteAmountCurrency } from '@/features/trades/lib/trade-symbol';
+import { useLivePrice } from '@/shared/realtime';
 
 const DEBOUNCE_MS = 300;
+
+/**
+ * How far the live price may drift from the one a market-order preview was
+ * priced at before the preview is fetched again. Fees and totals stay the
+ * server's — it is what the order is checked against — but they must not be
+ * quoted at a price the market has left behind.
+ */
+const REPRICE_DRIFT = 0.0005;
 
 export type OrderSummaryPreviewState = {
   summary: OrderSummaryPreview | null;
@@ -35,6 +44,17 @@ export function useOrderSummaryPreview(options: {
     Boolean(options.providerId) &&
     amount > 0 &&
     !(values.orderType === 'limit' && limitPrice <= 0);
+
+  /*
+   * The live price on a log scale in REPRICE_DRIFT-sized steps: the index
+   * changes each time the market moves another 0.05%, which re-runs the
+   * preview below. Limit orders are priced by the user, so they never drift.
+   */
+  const livePrice = useLivePrice(values.pair ?? '', 0);
+  const priceBucket =
+    values.orderType === 'market' && livePrice > 0
+      ? Math.floor(Math.log(livePrice) / Math.log1p(REPRICE_DRIFT))
+      : 0;
 
   useEffect(() => {
     if (!canPreview || !options.providerId) {
@@ -89,6 +109,7 @@ export function useOrderSummaryPreview(options: {
   }, [
     amount,
     canPreview,
+    priceBucket,
     limitPrice,
     options.providerId,
     options.quoteAsset,

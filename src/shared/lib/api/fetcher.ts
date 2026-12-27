@@ -1,3 +1,4 @@
+import { getLocale } from 'next-intl/server';
 import { getApiBaseUrl } from '@/shared/lib/api/env';
 import {
   ApiError,
@@ -6,6 +7,15 @@ import {
 } from '@/shared/lib/api/types';
 
 type RequestOptions = Omit<FetcherOptions, 'path' | 'method' | 'body'>;
+
+/** The page's language, or null outside a request, where there is no page. */
+async function currentLocale(): Promise<string | null> {
+  try {
+    return await getLocale();
+  } catch {
+    return null;
+  }
+}
 
 async function request<T>({
   path,
@@ -35,6 +45,11 @@ async function request<T>({
     if (!finalHeaders.has('Content-Type')) {
       finalHeaders.set('Content-Type', 'application/json');
     }
+  }
+  // The API answers in English unless told otherwise.
+  if (!finalHeaders.has('lang')) {
+    const locale = await currentLocale();
+    if (locale) finalHeaders.set('lang', locale);
   }
   if (token) {
     finalHeaders.set('Authorization', `Bearer ${token}`);

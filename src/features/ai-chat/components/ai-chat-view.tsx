@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { ChatConversationsList } from '@/features/ai-chat/components/chat-conversations-list';
 import { ChatPanel } from '@/features/ai-chat/components/chat-panel';
+import { UpgradeButton } from '@/features/ai-insights/components/ai-notice';
 import { useAiChat } from '@/features/ai-chat/hooks/use-ai-chat';
 import type {
   ChatListData,
@@ -18,12 +19,15 @@ type AiChatViewProps = {
   initialList: ChatListData;
   initialSuggestions: ChatSuggestionsData;
   initialQuery?: string;
+  /** What the plan says about the hosted assistant; null when unknown. */
+  chatbot?: { included: boolean; upgrade_plan: string | null } | null;
 };
 
 export function AiChatView({
   initialList,
   initialSuggestions,
   initialQuery = '',
+  chatbot = null,
 }: AiChatViewProps) {
   const t = useTranslations('AiChat');
   const chat = useAiChat({
@@ -41,7 +45,7 @@ export function AiChatView({
           actions={
             <Button
               variant="outline"
-              className="rounded-xl"
+              className="hidden rounded-xl sm:inline-flex"
               nativeButton={false}
               render={<Link href="/ai-signals" />}
             >
@@ -52,32 +56,28 @@ export function AiChatView({
         />
       </div>
 
+      {chatbot && !chatbot.included ? (
+        <div className="border-border bg-card flex shrink-0 flex-wrap items-center justify-between gap-3 rounded-lg border px-4 py-3">
+          <p className="text-muted-foreground text-sm">{t('basicAssistant')}</p>
+          <UpgradeButton plan={chatbot.upgrade_plan} />
+        </div>
+      ) : null}
+
       <Card className="flex min-h-0 flex-1 flex-col gap-0 overflow-hidden py-0">
-        <CardContent className="grid h-full max-h-129.25 min-h-0 flex-1 grid-cols-1 p-0 lg:grid-cols-[260px_minmax(0,1fr)]">
+        <CardContent className="grid h-[max(26rem,calc(100svh-14rem))] min-h-0 grid-cols-1 grid-rows-[minmax(0,1fr)] p-0 lg:h-[max(26rem,calc(100svh-11.25rem))] lg:grid-cols-[260px_minmax(0,1fr)]">
           <div className="hidden h-full overflow-hidden lg:block">
             <ChatConversationsList
               items={chat.conversations}
               activeId={chat.activeId}
               pending={chat.pending}
               onSelect={chat.selectConversation}
-              onCreate={chat.createConversation}
+              onCreate={chat.newConversation}
               onDelete={chat.deleteConversation}
             />
           </div>
 
           <div className="flex h-full min-h-0 min-w-0 flex-col overflow-hidden">
-            <ChatPanel
-              conversations={chat.conversations}
-              suggestions={chat.suggestions}
-              displayMessages={chat.displayMessages}
-              input={chat.input}
-              pending={chat.pending}
-              bottomRef={chat.bottomRef}
-              onInputChange={chat.setInput}
-              onSend={chat.sendMessage}
-              onCreate={chat.createConversation}
-              onSelectRecent={chat.selectConversation}
-            />
+            <ChatPanel chat={chat} />
           </div>
         </CardContent>
       </Card>

@@ -11,21 +11,26 @@ import type {
   SignalsListData,
   SignalsStats,
 } from '@/features/ai-signals/types';
+import { useRealtime } from '@/shared/realtime';
 
 export function useSignalsList(
   initialData: SignalsListData,
   initialStats: SignalsStats,
+  initialSymbol = '',
 ) {
   const [status, setStatus] = useState<SignalStatus>('active');
   const [side, setSide] = useState<'all' | SignalSide>('all');
   const [strength, setStrength] = useState<'all' | SignalStrength>('all');
-  const [symbol, setSymbol] = useState('');
-  const [symbolDraft, setSymbolDraft] = useState('');
+  const [symbol, setSymbol] = useState(initialSymbol);
+  const [symbolDraft, setSymbolDraft] = useState(initialSymbol);
   const [page, setPage] = useState(1);
 
   const [items, setItems] = useState(initialData.items);
-  const [stats] = useState(initialStats);
   const [pagination, setPagination] = useState(initialData.pagination);
+
+  const [loading, setLoading] = useState(false);
+
+  const { signalsVersion } = useRealtime();
 
   useEffect(() => {
     let active = true;
@@ -39,6 +44,7 @@ export function useSignalsList(
       per_page: 20,
     } satisfies GetSignalsInput).then((result) => {
       if (!active) return;
+      setLoading(false);
 
       if (!result.ok) {
         toast.error(result.message);
@@ -52,12 +58,21 @@ export function useSignalsList(
     return () => {
       active = false;
     };
-  }, [status, side, strength, symbol, page]);
+  }, [status, side, strength, symbol, page, signalsVersion]);
+
+  function showAll() {
+    setLoading(true);
+    setPage(1);
+    setStatus('all');
+  }
 
   function applySymbolFilter(event: React.FormEvent) {
     event.preventDefault();
+    const next = symbolDraft.trim();
+    // The same symbol again fetches nothing, so nothing would clear the flag.
+    if (next !== symbol) setLoading(true);
     setPage(1);
-    setSymbol(symbolDraft.trim());
+    setSymbol(next);
   }
 
   function resetPage() {
@@ -74,8 +89,12 @@ export function useSignalsList(
     symbolDraft,
     setSymbolDraft,
     setPage,
+    loading,
+    startLoading: () => setLoading(true),
+    showAll,
     items,
-    stats,
+    // Straight from the server render, which a signal update refreshes.
+    stats: initialStats,
     pagination,
     applySymbolFilter,
     resetPage,

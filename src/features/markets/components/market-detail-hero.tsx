@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { ArrowLeftRight, Sparkles, Star } from 'lucide-react';
+import { ArrowLeftRight, MessageCircle, Sparkles, Star } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -10,10 +10,11 @@ import { marketIconBg } from '@/features/markets/lib/market-display';
 import type { MarketSymbolDetail } from '@/features/markets/types';
 import { cn } from '@/lib/utils';
 import { Sparkline } from '@/shared/components/sparkline';
-import { formatMoney, formatPct } from '@/shared/trading';
+import { formatPct, formatPrice, formatPriceChange } from '@/shared/trading';
+import { LiveValue, type WithLive } from '@/shared/realtime';
 
 type MarketDetailHeroProps = {
-  data: MarketSymbolDetail;
+  data: WithLive<MarketSymbolDetail>;
   watching: boolean;
   assetClassLabel: string;
   stats: { label: string; value: string }[];
@@ -73,7 +74,13 @@ export function MarketDetailHero({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="text-foreground text-3xl font-bold tracking-tight">
-              {formatMoney(data.price)}
+              <LiveValue
+                tick={data.tick}
+                direction={data.direction}
+                className="px-1 tabular-nums"
+              >
+                <span dir="ltr">{formatPrice(data.price)}</span>
+              </LiveValue>
             </p>
             <p
               className={cn(
@@ -81,8 +88,10 @@ export function MarketDetailHero({
                 data.is_positive ? 'text-success' : 'text-destructive',
               )}
             >
-              {formatPct(data.change_24h_pct)} ·{' '}
-              {formatMoney(Math.abs(data.change_24h))}
+              <span dir="ltr" className="tabular-nums">
+                {formatPct(data.change_24h_pct ?? 0)} ·{' '}
+                {formatPriceChange(Math.abs(data.change_24h ?? 0))}
+              </span>
             </p>
           </div>
           {data.sparkline.length > 0 ? (
@@ -114,6 +123,7 @@ export function MarketDetailHero({
           {data.is_tradable ? (
             <Button
               className="rounded-xl"
+              nativeButton={false}
               render={
                 <Link
                   href={`/trades?symbol=${encodeURIComponent(data.symbol)}`}
@@ -127,6 +137,7 @@ export function MarketDetailHero({
           <Button
             variant="outline"
             className="rounded-xl"
+            nativeButton={false}
             render={
               <Link
                 href={`/ai-signals?symbol=${encodeURIComponent(data.symbol)}`}
@@ -135,6 +146,19 @@ export function MarketDetailHero({
           >
             <Sparkles className="size-4" />
             {t('signalsCount', { count: data.active_signals })}
+          </Button>
+          <Button
+            variant="outline"
+            className="rounded-xl"
+            nativeButton={false}
+            render={
+              <Link
+                href={`/ai-chat?q=${encodeURIComponent(t('askAiQuery', { symbol: data.display_symbol || data.symbol }))}`}
+              />
+            }
+          >
+            <MessageCircle className="size-4" />
+            {t('askAi')}
           </Button>
         </div>
       </CardContent>

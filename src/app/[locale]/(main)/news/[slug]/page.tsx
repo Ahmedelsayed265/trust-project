@@ -22,6 +22,7 @@ export default async function NewsArticlePage({
         <Button
           variant="outline"
           className="mt-4 rounded-xl"
+          nativeButton={false}
           render={<Link href="/news" />}
         >
           {tNews('backToNews')}

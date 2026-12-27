@@ -25,6 +25,7 @@ export default async function MarketSymbolPage({
         <Button
           variant="outline"
           className="mt-4 rounded-xl"
+          nativeButton={false}
           render={<Link href="/markets" />}
         >
           {t('backToMarkets')}
